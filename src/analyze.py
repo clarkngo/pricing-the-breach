@@ -98,7 +98,7 @@ def analyze_event(ev, px):
 
     out = {
         "accession": ev.accession, "ticker": t, "company": ev.company, "file_date": ev.file_date,
-        "event_day": after[0].date().isoformat(), "sector": ev.sector,
+        "event_day": after[0].date().isoformat(), "sector": ev.sector, "cyad_category": ev.cyad_category,
         "post_guidance": bool(ev.post_guidance), "beta": b, "est_vol_ann": s_est * np.sqrt(252),
         "price_pre": float(p[t].iloc[i0]),
     }
@@ -251,6 +251,7 @@ def main():
     }
     group_summary(main_s, "sector").sort_values("n", ascending=False).to_csv(RES / "by_sector.csv", index=False)
     group_summary(main_s, "post_guidance").to_csv(RES / "by_guidance.csv", index=False)
+    group_summary(main_s, "cyad_category").sort_values("n", ascending=False).to_csv(RES / "by_cyad_category.csv", index=False)
     json.dump(summ, open(RES / "summary.json", "w"), indent=1, default=str)
 
     # --- figures ---

@@ -81,6 +81,7 @@ code{{font-size:.9em}}
 <nav class=links aria-label="CyAD 2027 Summit links">
 <a href="{CFP_URL}" target="_blank" rel="noopener">CyAD 2027 Call for Proposals (NCyTE Center)</a>
 <a href="{SCHED_URL}" target="_blank" rel="noopener">Proposal submission portal (Sched)</a>
+<a href="sectors.html">Primer: 16 critical infrastructure sectors</a>
 </nav>
 <h1>Pricing the Breach: how markets react to SEC cyber incident disclosures</h1>
 <p>Since December 2023, U.S. public companies must disclose <em>material cybersecurity incidents</em> on Form 8-K
@@ -114,7 +115,7 @@ variance change of {pct(pl['event_median_gx_pct'])} (placebo {pct(pl['placebo_me
 <h2>By CISA critical infrastructure sector</h2>
 <div class=wrap><table><thead><tr><th>Sector</th><th>n</th><th>Mean CAR −1..+1 (%)</th><th>Median CAR (%)</th><th>Median vol ratio</th></tr></thead>
 <tbody>{sec_rows}</tbody></table></div>
-<p class=sub>Sectors are mapped from SIC codes and are approximate. Most cells are too small for inference.</p>
+<p class=sub>Sectors are mapped from SIC codes plus documented judgment calls. Most cells are too small for inference. See the <a href="sectors.html">16-sector primer</a> for context on each sector.</p>
 
 <h2>Before vs. after the SEC's May 2024 guidance</h2>
 <p>After May 21, 2024 the SEC asked companies to use Item 8.01 for incidents that are not (yet) material.

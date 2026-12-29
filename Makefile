@@ -8,6 +8,6 @@ setup:
 events:   ; $(PY) src/fetch_events.py
 prices:   ; $(PY) src/fetch_prices.py
 analysis: ; $(PY) src/analyze.py
-site:     ; $(PY) src/build_site.py
+site:     ; $(PY) src/build_site.py && $(PY) src/build_primer.py
 
 .PHONY: all setup events prices analysis site

@@ -1,0 +1,181 @@
+{
+ "_note": "Curated primer content for CISA's 16 critical infrastructure sectors. Sector Risk Management Agencies (SRMAs) follow NSM-22 (April 30, 2024); confirm against cisa.gov before citing.",
+ "sectors": [
+  {
+   "name": "Chemical",
+   "srma": "CISA",
+   "what": "Facilities that make, store, use, or ship potentially dangerous chemicals: basic, specialty, agricultural, pharmaceutical, and consumer products.",
+   "cyber": "Process control systems (DCS) and safety instrumented systems keep reactions within safe limits. If an attacker manipulates them, the result can be a toxic release or an explosion, not just downtime.",
+   "threats": ["Attacks on safety instrumented systems", "Ransomware spreading from IT into plant operations", "Theft or diversion of chemicals of interest"],
+   "incidents": ["2017: TRITON/TRISIS malware targeted Triconex safety controllers at a Saudi petrochemical plant, the first known malware built to disable industrial safety systems."],
+   "rules": ["CFATS (DHS Chemical Facility Anti-Terrorism Standards); statutory authority lapsed July 2023", "EPA Risk Management Program", "ISA/IEC 62443 for industrial control systems"],
+   "classroom": "Add a cyber question to a process hazard analysis: 'What if the safety system is told everything is normal?'",
+   "disciplines": ["Chemical engineering", "Process technology", "Environmental health and safety"]
+  },
+  {
+   "name": "Commercial Facilities",
+   "srma": "CISA",
+   "what": "Places that draw large crowds: retail, lodging, gaming, sports and entertainment venues, real estate, media, and public assembly sites.",
+   "cyber": "Payment systems, guest and loyalty data, ticketing, and building automation all depend on IT. Front-line staff and help desks are a main point of attack.",
+   "threats": ["Help-desk social engineering and identity takeover", "Ransomware", "Payment card and customer data theft"],
+   "incidents": ["2023: MGM Resorts and Caesars Entertainment were breached through help-desk social engineering. MGM estimated a roughly $100M hit to quarterly results.", "2013: Target's card breach began with stolen credentials from an HVAC vendor."],
+   "rules": ["PCI DSS v4.0", "State privacy and breach-notification laws", "SEC Item 1.05 for public companies"],
+   "classroom": "A front-desk role-play: a caller says they are an executive locked out of their account. What does the agent verify?",
+   "disciplines": ["Hospitality management", "Retail and business", "Facilities management"]
+  },
+  {
+   "name": "Communications",
+   "srma": "CISA",
+   "what": "Wireline, wireless, satellite, cable, and broadcast networks. Nearly every other sector depends on them.",
+   "cyber": "Carriers hold call records, location data, and lawful-intercept systems, which makes them prime espionage targets. Identity tied to phone numbers enables account takeover elsewhere.",
+   "threats": ["Nation-state intrusion into carrier networks", "SIM swapping", "Routing (BGP) hijacks", "Bulk customer-record theft"],
+   "incidents": ["2024: 'Salt Typhoon', a PRC-linked group, was found inside several U.S. telecom carriers, including systems used for lawful intercept.", "2024: AT&T disclosed theft of customer call and text records from a third-party cloud platform (Item 1.05 filing in this dataset)."],
+   "rules": ["FCC CPNI rules, including data-breach reporting (updated December 2023)", "CALEA (lawful intercept)", "SEC Item 1.05 for public carriers"],
+   "classroom": "Walk through how a SIM swap defeats text-message two-factor authentication, then redesign the account-recovery process.",
+   "disciplines": ["Telecommunications", "Electronics", "Networking"]
+  },
+  {
+   "name": "Critical Manufacturing",
+   "srma": "CISA",
+   "what": "Primary metals, machinery, electrical equipment, and transportation equipment manufacturing.",
+   "cyber": "Plants run on PLCs, robotics, and tightly timed supply chains. Ransomware on business IT often stops production because operations depend on scheduling and ERP systems.",
+   "threats": ["Ransomware that halts plants", "Intellectual property theft", "Compromised suppliers and remote-access vendors"],
+   "incidents": ["2019: LockerGoga ransomware forced aluminum producer Norsk Hydro to run plants manually. Losses ran to tens of millions of dollars, and Hydro became a model for transparent response.", "2025: Nucor halted some steel operations after a cyber incident (Item 1.05 filing in this dataset)."],
+   "rules": ["No sector-wide cyber mandate; NIST Cybersecurity Framework 2.0 is the common reference", "ISA/IEC 62443"],
+   "classroom": "In a PLC lab, segment a flat network into zones and conduits, then show what an infected office laptop can still reach.",
+   "disciplines": ["Advanced manufacturing", "Mechatronics", "Industrial engineering"]
+  },
+  {
+   "name": "Dams",
+   "srma": "CISA",
+   "what": "Dams, levees, navigation locks, hydropower facilities, and mine tailings impoundments. The National Inventory of Dams lists more than 90,000 U.S. dams.",
+   "cyber": "SCADA systems operate gates and spillways, often with remote access, and many owners are small public agencies with little security staff.",
+   "threats": ["Remote access to control systems", "Ransomware at owning agencies", "Reconnaissance by nation-state actors"],
+   "incidents": ["2013: Iranian actors accessed the SCADA system of the Bowman Avenue Dam in Rye Brook, New York. The DOJ indicted them in 2016."],
+   "rules": ["FERC dam safety program (hydropower)", "NERC CIP where dams are part of the bulk electric system"],
+   "classroom": "Map every remote-access path into a small municipal dam's control system and decide which to remove.",
+   "disciplines": ["Civil engineering", "Water resources", "Emergency management"]
+  },
+  {
+   "name": "Defense Industrial Base",
+   "srma": "Department of Defense",
+   "what": "More than 100,000 companies and subcontractors that design, produce, and maintain military systems and components.",
+   "cyber": "Contractors hold Controlled Unclassified Information (CUI) about weapons programs. Small subcontractors are often the weakest link in the chain.",
+   "threats": ["Nation-state espionage", "Theft of CUI and design data", "Supply-chain compromise"],
+   "incidents": ["2016: Chinese national Su Bin pleaded guilty to conspiring to steal F-35, F-22, and C-17 data from U.S. defense contractors.", "2025: National Presto Industries, whose largest segment is defense, filed an Item 1.05 disclosure (in this dataset)."],
+   "rules": ["DFARS 252.204-7012 (NIST SP 800-171)", "CMMC program: 32 CFR Part 170 effective December 2024, contract clauses phased in from November 2025"],
+   "classroom": "Business and engineering students label a set of documents as CUI or not, then map one CUI workflow to NIST SP 800-171 controls.",
+   "disciplines": ["Engineering", "Supply chain management", "Contract management", "Aviation"]
+  },
+  {
+   "name": "Emergency Services",
+   "srma": "CISA",
+   "what": "Law enforcement, fire, EMS, emergency management, and public works, including 911 call centers (PSAPs).",
+   "cyber": "Dispatch (CAD), radio, and 911 systems have to be up exactly when demand peaks. Most are run by local governments.",
+   "threats": ["Ransomware on dispatch and records systems", "Telephony denial-of-service against 911", "Swatting", "Radio interference"],
+   "incidents": ["2023: Royal ransomware hit the City of Dallas and disrupted police and fire computer-aided dispatch."],
+   "rules": ["FBI CJIS Security Policy (criminal justice data)", "Next Generation 911 (NG911) standards"],
+   "classroom": "Run a 'dispatch is down' tabletop: how do fire, EMS, and police coordinate on paper and radio for 12 hours?",
+   "disciplines": ["Criminal justice", "Fire science", "Emergency management", "EMS"]
+  },
+  {
+   "name": "Energy",
+   "srma": "Department of Energy",
+   "what": "Electricity generation, transmission, and distribution, plus oil and natural gas production, refining, and pipelines.",
+   "cyber": "Grid and pipeline control systems are prime nation-state targets because outages cascade into every other sector.",
+   "threats": ["Nation-state pre-positioning in operational networks (for example, Volt Typhoon)", "Ransomware", "Attacks on industrial control systems"],
+   "incidents": ["2021: DarkSide ransomware led Colonial Pipeline to shut down its pipeline for several days. The company paid about $4.4M in ransom.", "2015 and 2016: cyberattacks cut power to customers in Ukraine."],
+   "rules": ["NERC CIP standards (bulk electric system)", "TSA security directives for pipelines (since 2021)"],
+   "classroom": "Trace how an IT-only ransomware incident still led Colonial to stop pipeline operations, then discuss billing systems as a single point of failure.",
+   "disciplines": ["Electrical and energy technology", "Utility operations", "Petroleum engineering"]
+  },
+  {
+   "name": "Financial Services",
+   "srma": "Department of the Treasury",
+   "what": "Banks, credit unions, insurers, broker-dealers, payment networks, and market infrastructure.",
+   "cyber": "Money and market access make the sector a constant target. Heavy reliance on shared vendors concentrates risk.",
+   "threats": ["Ransomware and extortion", "Business email compromise and wire fraud", "Third-party and vendor compromise", "Insider bribery", "Crypto theft"],
+   "incidents": ["2023: Ransomware at ICBC Financial Services, the U.S. arm of China's largest bank, disrupted settlement of U.S. Treasury trades.", "2025: Coinbase disclosed that overseas support contractors were bribed to leak customer data, with estimated costs of $180M to $400M (Item 1.05 filing in this dataset)."],
+   "rules": ["GLBA Safeguards Rule", "NYDFS 23 NYCRR Part 500", "SEC Form 8-K Item 1.05 and Regulation S-K Item 106", "SEC Regulation S-P amendments (2024)"],
+   "classroom": "This project's event study: turn an 8-K cyber disclosure into an abnormal-return and GARCH volatility estimate.",
+   "disciplines": ["Finance", "Accounting", "Business", "Economics"]
+  },
+  {
+   "name": "Food and Agriculture",
+   "srma": "USDA and HHS (FDA)",
+   "what": "Farms, food processing, distribution, and restaurants. Most of the sector is privately owned and operates on thin margins.",
+   "cyber": "Processing plants and distribution centers run tightly scheduled operations, so even short outages spoil product and empty shelves. Precision agriculture adds connected equipment.",
+   "threats": ["Ransomware at processors and distributors", "Vulnerabilities in connected farm equipment", "Supply-chain disruption"],
+   "incidents": ["2021: REvil ransomware shut down JBS meat plants, and JBS paid $11M.", "2025: United Natural Foods, a major grocery distributor, disrupted deliveries after a cyber incident (Item 1.05 filing in this dataset)."],
+   "rules": ["Few cyber-specific mandates; FSMA covers food safety, not cyber", "SEC Item 1.05 for public companies"],
+   "classroom": "Run a farm co-op ransomware tabletop during harvest: pay, rebuild, or go manual?",
+   "disciplines": ["Agriculture", "Food science", "Supply chain management"]
+  },
+  {
+   "name": "Government Services and Facilities",
+   "srma": "GSA and DHS (Federal Protective Service); election infrastructure and education facilities are subsectors",
+   "what": "Federal, state, local, tribal, and territorial government buildings and services, including election infrastructure and schools.",
+   "cyber": "Governments hold large stores of personal data and run essential services on tight budgets and older systems.",
+   "threats": ["Ransomware against cities, counties, and school districts", "Election interference", "Theft of personnel and citizen data"],
+   "incidents": ["2018: SamSam ransomware disabled many City of Atlanta services for weeks.", "2015: The Office of Personnel Management breach exposed background-investigation records of about 21.5 million people."],
+   "rules": ["FISMA (federal agencies)", "State cybersecurity and breach laws", "CISA election-security services"],
+   "classroom": "Budget exercise: a county must choose between paying a ransom and a multi-week rebuild. Who decides, and on what evidence?",
+   "disciplines": ["Public administration", "Political science", "Education leadership"]
+  },
+  {
+   "name": "Healthcare and Public Health",
+   "srma": "Department of Health and Human Services",
+   "what": "Hospitals, clinics, insurers, pharmacies, pharmaceutical and device makers, and public health agencies.",
+   "cyber": "Outages directly affect patient safety. A few shared clearinghouses and vendors are single points of failure for the whole system.",
+   "threats": ["Ransomware forcing diversions and downtime", "Third-party and clearinghouse compromise", "Medical device vulnerabilities", "Theft of protected health information"],
+   "incidents": ["2024: Ransomware at Change Healthcare (UnitedHealth Group) disrupted claims and pharmacy payments nationwide. UnitedHealth later put affected individuals at about 190 million (Item 1.05 filing in this dataset).", "2024: Ransomware at Ascension diverted ambulances and forced paper charting across its hospitals."],
+   "rules": ["HIPAA Security Rule (HHS proposed a major update in January 2025)", "FDA premarket cybersecurity requirements for medical devices (FD&C Act section 524B)"],
+   "classroom": "Run nursing and health-information downtime drills: deliver medications and keep records for 72 hours without the electronic health record.",
+   "disciplines": ["Nursing", "Health information management", "Medical assisting", "Biomedical technology"]
+  },
+  {
+   "name": "Information Technology",
+   "srma": "CISA",
+   "what": "Hardware, software, IT services, cloud, and core internet functions such as DNS and identity.",
+   "cyber": "IT vendors are the supply chain for every other sector, so one compromise or faulty update can spread worldwide.",
+   "threats": ["Software supply-chain compromise", "Zero-days in edge devices", "Nation-state access to vendor networks", "Concentration risk from widely used products"],
+   "incidents": ["2020: The SolarWinds Orion supply-chain compromise reached thousands of customers, including federal agencies.", "2024: Microsoft disclosed that a Russian state actor accessed senior leadership email (Item 1.05 filing in this dataset).", "2024: A faulty CrowdStrike update crashed about 8.5 million Windows machines. It was not an attack, but it showed concentration risk."],
+   "rules": ["Federal secure-software attestation (OMB M-22-18)", "CISA Secure by Design pledge (voluntary)", "CIRCIA incident-reporting rule (pending)"],
+   "classroom": "Generate a software bill of materials (SBOM) for a student project and find one vulnerable dependency.",
+   "disciplines": ["Computer science", "Information technology", "Software development"]
+  },
+  {
+   "name": "Nuclear Reactors, Materials, and Waste",
+   "srma": "CISA",
+   "what": "Power and research reactors, nuclear fuel and materials, medical and industrial radioactive sources, and waste.",
+   "cyber": "Digital instrumentation and control systems, together with strict physical security, make insider and supply-chain risks central.",
+   "threats": ["Nation-state targeting", "Insider threat", "Malware crossing into plant networks through removable media or links"],
+   "incidents": ["2003: The Slammer worm entered the Davis-Besse plant's network and disabled a safety parameter display system for hours. The reactor was offline at the time.", "About 2010: Stuxnet sabotaged uranium-enrichment centrifuges in Iran."],
+   "rules": ["NRC cyber security rule for power reactors (10 CFR 73.54)"],
+   "classroom": "Debate the myth of the air gap: list every way data enters a 'disconnected' network.",
+   "disciplines": ["Nuclear technology", "Radiologic technology", "Physics"]
+  },
+  {
+   "name": "Transportation Systems",
+   "srma": "DHS (TSA and U.S. Coast Guard) and Department of Transportation",
+   "what": "Aviation, highways and trucking, maritime, mass transit and passenger rail, freight rail, pipelines, and postal and shipping.",
+   "cyber": "Ports, airports, and logistics firms coordinate thousands of parties in real time. Outages strand people and freight immediately.",
+   "threats": ["Ransomware at ports, airports, and logistics firms", "GPS spoofing and jamming", "Attacks on rail and vehicle control systems"],
+   "incidents": ["2024: Rhysida ransomware at the Port of Seattle disrupted Seattle-Tacoma International Airport systems for weeks.", "2017: NotPetya shut down Maersk's IT worldwide and disrupted container terminals."],
+   "rules": ["TSA security directives (pipelines, rail, aviation)", "U.S. Coast Guard maritime cybersecurity rule (2025)"],
+   "classroom": "Rebuild an airport's baggage and check-in flow after a ransomware attack, using the local Port of Seattle incident.",
+   "disciplines": ["Aviation", "Logistics", "Automotive technology", "Maritime"]
+  },
+  {
+   "name": "Water and Wastewater Systems",
+   "srma": "Environmental Protection Agency",
+   "what": "Drinking-water and wastewater utilities, most of them small and publicly owned.",
+   "cyber": "Many utilities have internet-exposed controllers with default passwords and little or no security staff.",
+   "threats": ["Internet-exposed PLCs and HMIs", "Ransomware", "Insider misuse of remote access"],
+   "incidents": ["2023: Iran-linked 'CyberAv3ngers' defaced Unitronics controllers at the Municipal Water Authority of Aliquippa, Pennsylvania, and at other utilities.", "2024: American Water Works, the largest U.S. regulated water utility, paused its customer billing portal after a cyberattack."],
+   "rules": ["America's Water Infrastructure Act of 2018 (risk and resilience assessments)", "EPA's 2023 plan to add cyber to sanitary surveys was withdrawn after a legal challenge"],
+   "classroom": "Find the default-credential and exposure problems in a mock water-plant PLC, then write a one-page fix list for a small-town utility board.",
+   "disciplines": ["Water and wastewater technology", "Environmental science", "Civil engineering"]
+  }
+ ]
+}

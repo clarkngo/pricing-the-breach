@@ -11,6 +11,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from sectors import apply as apply_sectors
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data" / "processed"
@@ -68,42 +70,6 @@ def ticker_from(display):
     return parts[1].split(")")[0].split(",")[0].strip()
 
 
-def cisa_sector(sic: str, company: str) -> str:
-    """Rough SIC -> CISA critical infrastructure sector mapping (manual overrides below)."""
-    overrides = {
-        "Nutex Health Inc.": "Healthcare and Public Health",
-        "Astrana Health, Inc.": "Healthcare and Public Health",
-        "Park Dental Partners, Inc.": "Healthcare and Public Health",
-    }
-    if company in overrides:
-        return overrides[company]
-    if not sic:
-        return "Unclassified"
-    s = int(sic)
-    two = s // 100
-    if 6000 <= s <= 6799:
-        return "Financial Services"
-    if two == 80 or 2830 <= s <= 2836 or 3841 <= s <= 3851 or s == 5122:
-        return "Healthcare and Public Health"
-    if two == 48:
-        return "Communications"
-    if two == 49 or two in (13, 29):
-        return "Energy"
-    if 3570 <= s <= 3579 or 3670 <= s <= 3679 or two == 73:
-        return "Information Technology"
-    if two in (1, 2, 7, 20) or s == 3523 or 2870 <= s <= 2879:
-        return "Food and Agriculture"
-    if 40 <= two <= 47:
-        return "Transportation Systems"
-    if 33 <= two <= 37 or two == 35:
-        return "Critical Manufacturing"
-    if 50 <= two <= 59 or two == 70 or two == 65:
-        return "Commercial Facilities"
-    if 20 <= two <= 39:
-        return "Critical Manufacturing"
-    return "Other"
-
-
 def main():
     RAW.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -114,7 +80,7 @@ def main():
     df = pd.DataFrame(orig.values())
     df = df[(df.file_date >= START) & (df.form == "8-K")].copy()
     df["ticker"] = df.display_name.map(ticker_from)
-    df["sector"] = [cisa_sector(s, c) for s, c in zip(df.sic, df.company)]
+    df = apply_sectors(df)
     df["post_guidance"] = df.file_date >= "2024-05-21"  # SEC Item 1.05 vs 8.01 guidance (May 21, 2024)
     df["url"] = df.apply(
         lambda r: f"https://www.sec.gov/Archives/edgar/data/{int(r.cik)}/{r.accession.replace('-', '')}/",
