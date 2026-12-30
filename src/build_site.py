@@ -1,4 +1,4 @@
-"""Build the static GitHub Pages site in docs/ from results/ and data/processed/."""
+"""Build docs/index.html (the study, as an editorial essay) from results/ and data/processed/."""
 import html
 import json
 import shutil
@@ -7,151 +7,230 @@ from pathlib import Path
 
 import pandas as pd
 
+from build_primer import slug
+from charts import EVENT, PLACEBO, caar_chart, vol_dumbbell
+from layout import footer, head, nav
+
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 DATA = ROOT / "data" / "processed"
 DOCS = ROOT / "docs"
-CFP_URL = "https://www.ncyte.net/resources/events/cyad-summit-cybersecurity-across-disciplines/cyad-call-for-proposals"
-SCHED_URL = "https://cfp.sched.com/speaker/jG4hhTWemC/event"
+
+
+def e(s):
+    return html.escape(str(s))
 
 
 def pct(x, d=1):
-    return f"{x:+.{d}f}%"
+    return f"{x:+.{d}f}%".replace("-", "−")
+
+
+def num_cell(v, fmt="{:+.1f}", neg_red=True):
+    if pd.isna(v):
+        return "<td class=n data-v=''>—</td>"
+    cls = "n neg" if (neg_red and v < 0) else "n"
+    return f"<td class='{cls}' data-v='{v}'>{fmt.format(v).replace('-', '−')}</td>"
+
+
+def th(label):
+    return f"<th scope=col><button class=sortbtn type=button>{label}</button></th>"
+
+
+SPECIMEN = """<div class="specimen reveal" aria-hidden="true">
+<span class="label l1">Specimen · 8-K 1.05</span>
+<span class="label l2">Price <b>{car}</b> · Risk flat</span>
+<span class="label l3">Day −10</span><span class="label l4">Day +20</span>
+<svg viewBox="0 0 300 300">
+ <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb547" stop-opacity=".35"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient></defs>
+ <g stroke="rgba(236,230,216,.07)">{grid}</g>
+ <rect x="20" y="88" width="260" height="44" fill="rgba(47,149,204,.10)"/>
+ <rect x="150" y="150" width="130" height="44" fill="rgba(212,128,28,.12)"/>
+ <line x1="150" y1="30" x2="150" y2="270" stroke="#ffb547" stroke-dasharray="4 5" stroke-width="1.2"/>
+ <circle cx="150" cy="110" r="38" fill="url(#g)"/>
+ <path class="spec-line" d="{path}" fill="none" stroke="#ece6d8" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+ <circle class="spec-pulse" cx="150" cy="110" r="5" fill="#ffb547"/>
+ <text x="156" y="44" fill="#ffb547" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.5">FILING</text>
+ <text x="26" y="82" fill="#8f88a3" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1.2">SAME SPREAD BEFORE</text>
+ <text x="156" y="208" fill="#8f88a3" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1.2">…AND AFTER, LOWER</text>
+</svg></div>"""
+
+
+def specimen(car):
+    # A jittery price path with the same amplitude before and after a step down at the filing.
+    import random
+    rnd = random.Random(7)
+    pts, x = [], 20
+    while x <= 280:
+        base = 110 if x < 150 else 172
+        pts.append((x, base + rnd.uniform(-18, 18)))
+        x += 10
+    pts.insert(next(i for i, p in enumerate(pts) if p[0] >= 150), (150, 110))
+    d = "M" + " L".join(f"{a:.0f} {b:.1f}" for a, b in pts)
+    grid = "".join(f"<line x1='20' x2='280' y1='{y}' y2='{y}'/>" for y in range(40, 271, 40))
+    return SPECIMEN.format(car=pct(car), path=d, grid=grid)
 
 
 def main():
     (DOCS / "assets").mkdir(parents=True, exist_ok=True)
     (DOCS / "data").mkdir(exist_ok=True)
-    for f in ["caar.png", "vol_ratio.png"]:
-        shutil.copy(RES / f, DOCS / "assets" / f)
-    for f in [DATA / "events.csv", RES / "event_results.csv", RES / "by_sector.csv",
+    for f in [DATA / "events.csv", RES / "event_results.csv", RES / "by_sector.csv", RES / "caar.csv",
               RES / "placebo_results.csv", RES / "summary.json"]:
         shutil.copy(f, DOCS / "data" / f.name)
+    for old in ["caar.png", "vol_ratio.png"]:  # superseded by inline SVG charts
+        (DOCS / "assets" / old).unlink(missing_ok=True)
 
     s = json.load(open(RES / "summary.json"))
     m = s["samples"]["main_ex_microcap"]
-    pl = s["placebo"]
-    g = s["guidance_split"]
+    pl, g = s["placebo"], s["guidance_split"]
+    c3 = m["car_-1_1"]
     ev = pd.read_csv(DATA / "events.csv")
     er = pd.read_csv(RES / "event_results.csv")
     sec = pd.read_csv(RES / "by_sector.csv")
+    caar = pd.read_csv(RES / "caar.csv")
+    plr = pd.read_csv(RES / "placebo_results.csv")
+    main_s = er[~er.microcap]
+    no_filing = 16 - ev.sector.nunique()
+    first, last = ev.file_date.min(), ev.file_date.max()
+    span = f"{pd.Timestamp(first):%b %Y} – {pd.Timestamp(last):%b %Y}"
 
+    # all-filings table
     rows = []
-    for _, r in ev.iterrows():
+    for r in ev.itertuples():
         x = er[er.accession == r.accession]
         if len(x):
             x = x.iloc[0]
-            car = f"{x['car_-1_1']:+.1f}"
-            vr = f"{x.vr_0_20:.2f}"
+            car, vr = num_cell(x["car_-1_1"]), num_cell(x.vr_0_20, "{:.2f}×", neg_red=False)
             note = "microcap" if x.microcap else ""
         else:
-            car = vr = "—"
+            car = vr = "<td class=n data-v=''>—</td>"
             note = "no price data"
-        rows.append(
-            f"<tr><td>{r.file_date}</td><td>{html.escape(r.company)}</td><td>{html.escape(str(r.ticker))}</td>"
-            f"<td>{html.escape(r.sector)}</td><td class=n>{car}</td><td class=n>{vr}</td><td>{note}</td>"
-            f"<td><a href='{r.url}'>filing</a></td></tr>"
-        )
+        rows.append(f"<tr><td data-v='{r.file_date}'>{r.file_date}</td><td>{e(r.company.title())}</td>"
+                    f"<td style='font-family:var(--mono);font-size:.8rem'>{e(r.ticker) if isinstance(r.ticker, str) else '—'}</td>"
+                    f"<td>{e(r.sector)}</td>{car}{vr}<td class=muted>{note}</td>"
+                    f"<td><a href='{r.url}' target='_blank' rel='noopener'>EDGAR ↗</a></td></tr>")
     sec_rows = "".join(
-        f"<tr><td>{html.escape(r.sector)}</td><td class=n>{r.n}</td><td class=n>{r.mean_car_m1_p1:+.1f}</td>"
-        f"<td class=n>{r.median_car_m1_p1:+.1f}</td><td class=n>{r.median_vr_0_20:.2f}</td></tr>"
-        for _, r in sec.iterrows()
-    )
-    c = m["car_-1_1"]
-    page = f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pricing the Breach: SEC Item 1.05 cyber disclosures</title>
-<style>
-:root{{--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--acc:#2563eb;--neg:#dc2626;--bg:#fff}}
-@media (prefers-color-scheme:dark){{:root{{--ink:#e2e8f0;--mute:#94a3b8;--line:#334155;--bg:#0b1120}} img{{background:#fff;border-radius:6px}}}}
-*{{box-sizing:border-box}}body{{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}}
-main{{max-width:980px;margin:0 auto;padding:40px 20px 80px}}h1{{font-size:2rem;line-height:1.2;margin:.2em 0}}
-h2{{margin-top:2.4em;border-bottom:1px solid var(--line);padding-bottom:.3em}}.sub{{color:var(--mute)}}
-.kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:28px 0}}
-.kpi{{border:1px solid var(--line);border-radius:10px;padding:14px 16px}}.kpi b{{display:block;font-size:1.7rem}}
-.kpi span{{color:var(--mute);font-size:.88rem}}img{{max-width:100%}}
-table{{border-collapse:collapse;width:100%;font-size:.88rem}}th,td{{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}}
-th{{cursor:pointer;position:sticky;top:0;background:var(--bg)}}td.n{{text-align:right;font-variant-numeric:tabular-nums}}
-.wrap{{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px}}a{{color:var(--acc)}}
-.note{{background:color-mix(in srgb,var(--acc) 8%,transparent);border-left:3px solid var(--acc);padding:10px 14px;border-radius:4px}}
-code{{font-size:.9em}}
-.links{{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}}.links a{{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem;text-decoration:none}}.links a:hover,.links a:focus-visible{{text-decoration:underline;outline:2px solid var(--acc);outline-offset:2px}}
-</style></head><body><main>
-<p class=sub>CyAD 2027 Summit · research preview · updated {date.today().isoformat()}</p>
-<nav class=links aria-label="CyAD 2027 Summit links">
-<a href="{CFP_URL}" target="_blank" rel="noopener">CyAD 2027 Call for Proposals (NCyTE Center)</a>
-<a href="{SCHED_URL}" target="_blank" rel="noopener">Proposal submission portal (Sched)</a>
-<a href="sectors.html">Primer: 16 critical infrastructure sectors</a>
-</nav>
-<h1>Pricing the Breach: how markets react to SEC cyber incident disclosures</h1>
-<p>Since December 2023, U.S. public companies must disclose <em>material cybersecurity incidents</em> on Form 8-K
-Item 1.05 within four business days. We collected every original Item 1.05 filing from SEC EDGAR
-({s['n_events']} filings) and measured the stock market's response with a market-model event study and GARCH volatility models.</p>
+        f"<tr><td><a href='sectors.html#{slug(r.sector)}'>{e(r.sector)}</a></td>"
+        f"<td class=n data-v='{r.n}'>{r.n}</td>{num_cell(r.mean_car_m1_p1)}{num_cell(r.median_car_m1_p1)}"
+        f"{num_cell(r.median_vr_0_20, '{:.2f}×', neg_red=False)}</tr>"
+        for r in sec.itertuples())
 
-<div class=kpis>
-<div class=kpi><b>{s['n_events']}</b><span>Item 1.05 filings (Dec 2023 – Dec 2026)</span></div>
-<div class=kpi><b style="color:var(--neg)">{pct(c['mean'])}</b><span>mean 3-day abnormal return, days −1 to +1 (t = {c['t']:.1f}, n = {m['n']})</span></div>
-<div class=kpi><b>{c['share_negative']:.0%}</b><span>of disclosures with a negative 3-day reaction</span></div>
-<div class=kpi><b>p = {pl['paired_wilcoxon_logvr_0_20_p']:.2f}</b><span>volatility after disclosure vs. placebo dates: no significant rise</span></div>
-</div>
+    body = f"""
+<header class="hero wrap">
+ <div>
+  <div class="eyebrow reveal">CyAD 2027 · Research preview · Finance &amp; Commercial</div>
+  <h1 class="reveal">Breaches move the <em>price</em>, not the risk</h1>
+  <p class="dek reveal">When a public company tells the SEC it has been hacked, its stock falls about
+  {abs(c3['mean']):.1f}% in three days. What doesn't change is how much the stock swings afterward.
+  A study of every Form 8-K Item 1.05 cyber disclosure since the rule took effect.</p>
+  <div class="meta reveal"><span>Filings <b>{s['n_events']}</b></span><span>Analyzed <b>{s['n_analyzed']}</b></span>
+  <span>Main sample <b>{m['n']}</b></span><span>Window <b>{span}</b></span></div>
+  <div class="btns reveal"><a class="btn" href="#findings">Read the findings ↓</a>
+  <a class="btn ghost" href="sectors.html">The 16-sector primer</a></div>
+ </div>
+ {specimen(c3['mean'])}
+</header>
 
-<div class=note><b>Headline:</b> disclosures move the <em>price</em>, not the <em>risk</em>. Stocks fall about
-{abs(c['mean']):.1f}% around the filing, and on placebo dates for the same firms the move is {pct(pl['placebo_mean_car_m1_p1'])}
-(not significant). Volatility relative to the GARCH forecast is no higher after the filing than on those placebo dates.</div>
+<main class="article" id="findings">
+ <p class="lead reveal">Since December 18, 2023, U.S. public companies have had four business days to disclose a
+ <em>material</em> cybersecurity incident, once they decide it is material, on Form 8-K under a new Item 1.05. The rule
+ turned breaches into something markets rarely get: public, time-stamped events that are comparable across companies.
+ We collected all {s['n_events']} original Item 1.05 filings from SEC EDGAR and asked two questions. How much does a
+ disclosure cost shareholders? And does it make the stock riskier?</p>
 
-<h2>Cumulative abnormal returns</h2>
-<img src="assets/caar.png" alt="Cumulative abnormal return from day −10 to +20 around the filing, with 95% band">
-<p class=sub>Market model against SPY, estimated over days −250 to −11. Shaded band = 95% CI.
-Some drift before day 0 is expected: many incidents become public before the company files its 8-K.</p>
+ <div class="stats reveal">
+  <div class="stat"><div class="v neg">{pct(c3['mean'])}</div><div class="k">mean abnormal return, day −1 to +1 · t = {c3['t']:.1f}</div></div>
+  <div class="stat"><div class="v">{c3['share_negative']:.0%}</div><div class="k">of disclosures followed by a 3-day drop</div></div>
+  <div class="stat"><div class="v">{pct(pl['placebo_mean_car_m1_p1'])}</div><div class="k">same firms on placebo dates · not significant</div></div>
+  <div class="stat"><div class="v">p = {pl['paired_wilcoxon_logvr_0_20_p']:.2f}</div><div class="k">post-filing volatility vs. placebo · no rise</div></div>
+ </div>
 
-<h2>Volatility: realized vs. GARCH forecast</h2>
-<img src="assets/vol_ratio.png" alt="Volatility ratio per event">
-<p class=sub>For each firm, a GARCH(1,1)-t model with a market-model mean is fit on days −250 to −1 and forecasts
-variance for days 0–20. Ratio = realized abnormal-return volatility / forecast. Median {m['vr_0_20']['median']:.2f}
-(placebo {pl['placebo_median_vr_0_20']:.2f}); {pl['share_event_vr_above_placebo']:.0%} of firms had a higher ratio after the
-real filing than after their placebo date. A GARCH-X model with an event dummy in the variance equation gives a median
-variance change of {pct(pl['event_median_gx_pct'])} (placebo {pct(pl['placebo_median_gx_pct'])}).</p>
+ <h2 class="reveal"><span class="num">I · The rule</span>Four business days to tell <em>the market</em></h2>
+ <p class="reveal">Item 1.05 requires a company to describe the incident's nature, scope, and timing, and its material
+ impact or reasonably likely impact. In May 2024 the SEC clarified that incidents a company has not yet judged material
+ belong under Item 8.01 instead. {g['pre_n']} of our main-sample filings came before that guidance and {g['post_n']} after.</p>
+ <div class="note sky reveal"><div class="h">Why this is a natural experiment</div><p>Before the rule, breach timing came from
+ press reports and leaks, and each source dated incidents differently. Now each filing has a date and a legal standard
+ behind it, so we can line up dozens of companies on the same clock.</p></div>
 
-<h2>By CISA critical infrastructure sector</h2>
-<div class=wrap><table><thead><tr><th>Sector</th><th>n</th><th>Mean CAR −1..+1 (%)</th><th>Median CAR (%)</th><th>Median vol ratio</th></tr></thead>
-<tbody>{sec_rows}</tbody></table></div>
-<p class=sub>Sectors are mapped from SIC codes plus documented judgment calls. Most cells are too small for inference. See the <a href="sectors.html">16-sector primer</a> for context on each sector.</p>
+ <h2 class="reveal"><span class="num">II · The price</span>Investors mark it down, <em>fast</em></h2>
+ <p class="reveal">We estimate each firm's normal relationship with the market (SPY) over the year before the filing, then
+ measure the abnormal return: how far the stock moved beyond what the market explains. Averaged across the {m['n']}
+ firms in the main sample, the drop is concentrated in the first days after filing and does not recover by day 20.</p>
+ <figure class="figure wide reveal">
+  <p class="ftitle">Cumulative abnormal return around the filing</p>
+  <p class="fsub">Average across {m['n']} firms; shaded band is the 95% confidence interval for disclosures. Hover for daily values.</p>
+  <div class="legend"><span><i style="background:{EVENT}"></i>Disclosure</span><span><i style="background:{PLACEBO}"></i>Same firms, placebo date ({pl['shift_trading_days']} trading days earlier)</span></div>
+  <div class="chart"><div class="cs">{caar_chart(caar)}</div></div>
+  <figcaption><span><b>Reading it</b> &nbsp;Some decline starts before day 0. Many incidents become public before the 8-K is filed.</span>
+  <span><a href="data/caar.csv">caar.csv</a></span></figcaption>
+ </figure>
+ <blockquote class="pull reveal">A cyber disclosure is priced like a one-time bill, not like a new kind of company.</blockquote>
 
-<h2>Before vs. after the SEC's May 2024 guidance</h2>
-<p>After May 21, 2024 the SEC asked companies to use Item 8.01 for incidents that are not (yet) material.
-Mean 3-day abnormal return: {pct(g['pre_mean_car_m1_p1'])} before (n = {g['pre_n']}) vs. {pct(g['post_mean_car_m1_p1'])} after
-(n = {g['post_n']}); Welch p = {g['welch_car_p']:.2f}. The direction suggests Item 1.05 filings became more selective,
-but the sample is too small to say so.</p>
+ <h2 class="reveal"><span class="num">III · The risk</span>Volatility <em>doesn't</em> follow</h2>
+ <p class="reveal">If a breach made a company fundamentally riskier, its stock should swing more afterward. For each firm
+ we fit a GARCH(1,1) model, a standard model of how volatility clusters, on the year before the filing and asked it to
+ forecast the next 20 trading days. Then we compared that forecast with what actually happened, after the real filing
+ and after a placebo date for the same firm.</p>
+ <figure class="figure wide reveal">
+  <p class="ftitle">Realized volatility ÷ GARCH forecast, days 0–20</p>
+  <p class="fsub">One row per firm, sorted by the post-filing ratio. Right of the dashed line means the stock swung more than forecast. Hover a row for details.</p>
+  <div class="legend"><span><i class="dot" style="background:{EVENT}"></i>After the real filing</span><span><i class="dot" style="background:{PLACEBO}"></i>After a placebo date</span></div>
+  <div class="chart"><div class="cs">{vol_dumbbell(main_s, plr)}</div></div>
+  <figcaption><span><b>Result</b> &nbsp;Median {m['vr_0_20']['median']:.2f}× after filing vs. {pl['placebo_median_vr_0_20']:.2f}× on placebo dates;
+  {pl['share_event_vr_above_placebo']:.0%} of firms were higher after the filing (paired Wilcoxon p = {pl['paired_wilcoxon_logvr_0_20_p']:.2f}).</span>
+  <span>Axis capped at 5×</span></figcaption>
+ </figure>
+ <div class="note violet reveal"><div class="h">A second test</div><p>A GARCH-X model adds an event-window term to the variance equation.
+ The median estimated change in variance is {pct(pl['event_median_gx_pct'])} after filings and {pct(pl['placebo_median_gx_pct'])} on placebo dates:
+ again, no sign of a lasting jump in risk.</p></div>
 
-<h2>All filings</h2>
-<div class=wrap><table id=ev><thead><tr><th>Filed</th><th>Company</th><th>Ticker</th><th>Sector</th>
-<th>CAR −1..+1 (%)</th><th>Vol ratio</th><th>Note</th><th>EDGAR</th></tr></thead><tbody>
-{''.join(rows)}</tbody></table></div>
+ <h2 class="reveal"><span class="num">IV · Across sectors</span>Where the bill <em>lands</em></h2>
+ <p class="reveal">Filers are mapped to CISA's 16 critical infrastructure sectors. Most sectors have too few firms for inference,
+ and {no_filing} of the 16 have no filings at all, because their operators are mostly public agencies that do not report to the SEC.
+ The <a href="sectors.html">16-sector primer</a> covers each one.</p>
+ <div class="tablewrap reveal"><table class="sortable"><thead><tr>{th('Sector')}{th('n')}{th('Mean 3-day AR')}{th('Median 3-day AR')}{th('Median vol ratio')}</tr></thead>
+ <tbody>{sec_rows}</tbody></table></div>
 
-<h2>Method and data</h2>
-<ul>
-<li><b>Events:</b> SEC EDGAR full-text search, Form 8-K with Item 1.05, original filings only (amendments kept separately). Day 0 = first trading day on or after the filing date.</li>
-<li><b>Prices:</b> Yahoo Finance daily adjusted closes; SPY as the market proxy. {s['n_analyzed']} of {s['n_events']} filings had enough price history.</li>
-<li><b>Main sample</b> excludes {s['n_microcap']} microcaps (price below $5 before the event), whose volatility is dominated by other news.</li>
-<li><b>Placebo:</b> the same firms, with a pseudo-event {pl['shift_trading_days']} trading days before the real filing.</li>
-<li><b>Download:</b> <a href="data/events.csv">events.csv</a> · <a href="data/event_results.csv">event_results.csv</a> ·
-<a href="data/by_sector.csv">by_sector.csv</a> · <a href="data/placebo_results.csv">placebo_results.csv</a> · <a href="data/summary.json">summary.json</a></li>
-</ul>
-<h2>About the CyAD 2027 Summit</h2>
-<p>This work is prepared for the NCyTE Center's CyAD (Cybersecurity Across Disciplines) 2027 Summit, delivered in person. Proposals are due February 7, 2027 at 4:00 PM Pacific.</p>
-<ul>
-<li><a href="{CFP_URL}" target="_blank" rel="noopener">CyAD 2027 Call for Proposals</a> — requirements and submission guidelines (ncyte.net)</li>
-<li><a href="{SCHED_URL}" target="_blank" rel="noopener">Proposal submission portal</a> — speaker sign-in on Sched (cfp.sched.com)</li>
-</ul>
-<p class=sub>Preliminary research for a CyAD 2027 Summit proposal. Not investment advice.</p>
+ <h2 class="reveal"><span class="num">V · The guidance</span>Did the SEC's May 2024 memo <em>change</em> anything?</h2>
+ <p class="reveal">After the SEC steered not-yet-material incidents to Item 8.01, the average 3-day reaction to Item 1.05 filings
+ grew from {pct(g['pre_mean_car_m1_p1'])} (n = {g['pre_n']}) to {pct(g['post_mean_car_m1_p1'])} (n = {g['post_n']}).
+ That fits the idea that 1.05 became reserved for serious incidents, but the difference is not significant (Welch p = {g['welch_car_p']:.2f}).
+ Adding Item 8.01 filings is the next step.</p>
+
+ <h2 class="reveal"><span class="num">VI · The record</span>Every filing</h2>
+ <p class="reveal">Click a column to sort. "Vol ratio" is realized ÷ GARCH-forecast volatility over days 0–20.</p>
+ <div class="tablewrap wide reveal"><table class="sortable"><thead><tr>{th('Filed')}{th('Company')}{th('Ticker')}{th('Sector')}{th('3-day AR')}{th('Vol ratio')}{th('Note')}<th scope=col>Filing</th></tr></thead>
+ <tbody>{''.join(rows)}</tbody></table></div>
+
+ <h2 class="reveal"><span class="num">Method</span>How it was built</h2>
+ <ul class="method reveal">
+  <li><b>Events</b><span>SEC EDGAR full-text search for Form 8-K with Item 1.05, original filings only (amendments kept separately). Day 0 is the first trading day on or after the filing date.</span></li>
+  <li><b>Prices</b><span>Daily adjusted closes from Yahoo Finance, with SPY as the market. {s['n_analyzed']} of {s['n_events']} filings had enough history.</span></li>
+  <li><b>Returns</b><span>Market model estimated on days −250 to −11; cumulative abnormal returns over [−1, +1], [0, +5], and [0, +20].</span></li>
+  <li><b>Volatility</b><span>GARCH(1,1) with Student-t errors fit on days −250 to −1, forecasting days 0–20; plus a GARCH-X with an event dummy, fit by quasi-maximum likelihood.</span></li>
+  <li><b>Placebo</b><span>The same firms with a pseudo-event {pl['shift_trading_days']} trading days earlier.</span></li>
+  <li><b>Sample</b><span>The main sample excludes {s['n_microcap']} microcaps (price under $5 before the event).</span></li>
+  <li><b>Reproduce</b><span><code>make setup &amp;&amp; make all</code> in the <a href="https://github.com/clarkngo/pricing-the-breach" target="_blank" rel="noopener">repository ↗</a>. Data:
+   <a href="data/events.csv">events</a> · <a href="data/event_results.csv">results</a> · <a href="data/placebo_results.csv">placebo</a> · <a href="data/summary.json">summary</a></span></li>
+ </ul>
+ <div class="note rose reveal"><div class="h">Limits</div><p>The sample is small ({m['n']} firms), sector labels come from SIC codes plus judgment calls,
+ and prices come from a free source. Item 1.05 also covers only incidents a company calls material, which is a selected and possibly shrinking set.</p></div>
+
+ <section class="takeaways reveal" aria-labelledby="tk"><div class="eyebrow">Takeaways</div><h3 id="tk">What to carry into the room</h3>
+ <ol>
+  <li>Markets react to Item 1.05 disclosures: about {abs(c3['mean']):.1f}% lost in three days, with {c3['share_negative']:.0%} of firms falling.</li>
+  <li>The reaction is a one-time repricing. Volatility after the filing looks like any other period for the same firm.</li>
+  <li>Some of the drop comes before the filing, so the 8-K is often not the first news.</li>
+  <li>SEC data covers only public companies. {no_filing} of the 16 critical infrastructure sectors are almost invisible to it.</li>
+ </ol></section>
+
+ <a class="next reveal" href="sectors.html"><div class="eyebrow">Next · Primer</div>
+ <div class="t">Sixteen sectors, from dams to <em>data centers</em> →</div></a>
 </main>
-<script>
-document.querySelectorAll('th').forEach((th,i)=>th.addEventListener('click',()=>{{
- const tb=th.closest('table').tBodies[0],rows=[...tb.rows],asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';
- rows.sort((a,b)=>{{const x=a.cells[i].innerText,y=b.cells[i].innerText,nx=parseFloat(x),ny=parseFloat(y);
-  const r=(!isNaN(nx)&&!isNaN(ny))?nx-ny:x.localeCompare(y);return asc?r:-r}});rows.forEach(r=>tb.appendChild(r))}}));
-</script>
-</body></html>"""
+"""
+    page = head("Pricing the Breach — how markets react to SEC cyber disclosures",
+                "Event study and GARCH analysis of every SEC Form 8-K Item 1.05 cybersecurity incident disclosure.") \
+        + nav("study") + body + footer(date.today().isoformat())
     (DOCS / "index.html").write_text(page)
     (DOCS / ".nojekyll").write_text("")
     print("wrote", DOCS / "index.html")

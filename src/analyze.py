@@ -214,7 +214,7 @@ def main():
         "mannwhitney_vr_p": float(stats.mannwhitneyu(a.vr_0_20, b.vr_0_20).pvalue),
     }
     # --- placebo: same firms, pseudo-event PLACEBO_SHIFT trading days before the real filing ---
-    pl = []
+    pl, pl_paths = [], {}
     for _, e in ev.iterrows():
         if e.ticker not in px:
             continue
@@ -229,7 +229,7 @@ def main():
         except Exception:
             o = None
         if o and not o["microcap"]:
-            o.pop("ar_path")
+            pl_paths[o["accession"]] = o.pop("ar_path")
             pl.append(o)
     pl = pd.DataFrame(pl)
     pl.to_csv(RES / "placebo_results.csv", index=False)
@@ -249,6 +249,11 @@ def main():
         "event_median_gx_pct": float(m.gx_var_increase_pct.median()),
         "placebo_median_gx_pct": float(pm.gx_var_increase_pct.median()),
     }
+    pc = pd.DataFrame(pl_paths).T.reindex(columns=range(-10, 21)).cumsum(axis=1)
+    cdf = pd.read_csv(RES / "caar.csv")
+    cdf["caar_placebo"] = pc.mean().values
+    cdf["caar_placebo_se"] = (pc.std() / np.sqrt(pc.notna().sum())).values
+    cdf.to_csv(RES / "caar.csv", index=False)
     group_summary(main_s, "sector").sort_values("n", ascending=False).to_csv(RES / "by_sector.csv", index=False)
     group_summary(main_s, "post_guidance").to_csv(RES / "by_guidance.csv", index=False)
     group_summary(main_s, "cyad_category").sort_values("n", ascending=False).to_csv(RES / "by_cyad_category.csv", index=False)

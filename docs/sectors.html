@@ -1,188 +1,271 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cyber primer: CISA's 16 critical infrastructure sectors</title>
-<style>
-:root{--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--acc:#2563eb;--bg:#fff;--card:#f8fafc}
-@media (prefers-color-scheme:dark){:root{--ink:#e2e8f0;--mute:#94a3b8;--line:#334155;--bg:#0b1120;--card:#111a2e}}
-*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
-main{max-width:980px;margin:0 auto;padding:40px 20px 80px}h1{font-size:2rem;line-height:1.2;margin:.2em 0}
-h2{margin-top:2.2em;border-bottom:1px solid var(--line);padding-bottom:.3em}h4{margin:1em 0 .2em}
-.sub{color:var(--mute);font-size:.92rem}a{color:var(--acc)}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}.links a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem;text-decoration:none}
-.links a:hover,.links a:focus-visible,summary:focus-visible{text-decoration:underline;outline:2px solid var(--acc);outline-offset:2px}
-table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-td.n{text-align:right;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}
-.card{border:1px solid var(--line);border-radius:10px;padding:4px 16px;margin:10px 0;background:var(--card)}
-summary{cursor:pointer;padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-summary .t{font-weight:650;font-size:1.08rem;margin-right:auto}
-.tag{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--mute)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 24px}
-ul{margin:.2em 0;padding-left:1.2em}.data{border-top:1px dashed var(--line);padding-top:8px}
-.note{background:color-mix(in srgb,var(--acc) 8%,transparent);border-left:3px solid var(--acc);padding:10px 14px;border-radius:4px}
-.tools button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer}
-</style></head><body><main>
-<nav class=links aria-label="Site"><a href="index.html">← Pricing the Breach (main study)</a>
-<a href="https://www.ncyte.net/resources/events/cyad-summit-cybersecurity-across-disciplines/cyad-call-for-proposals" target="_blank" rel="noopener">CyAD 2027 Call for Proposals</a>
-<a href="https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors" target="_blank" rel="noopener">CISA: critical infrastructure sectors</a></nav>
-<p class=sub>CyAD 2027 Summit · primer · updated 2026-12-29</p>
-<h1>Cyber primer: CISA's 16 critical infrastructure sectors</h1>
-<p>A one-page briefing on each sector: what it covers, who leads it federally, the main cyber threats, incidents
-worth teaching, the rules that apply, and a classroom hook. Sectors are grouped by the six sector categories
-in the CyAD 2027 Call for Proposals. Each card also shows what our SEC Item 1.05 dataset says about that sector.</p>
+<title>Cyber primer: CISA&#x27;s 16 critical infrastructure sectors — Pricing the Breach</title>
+<meta name="description" content="What each of CISA&#x27;s 16 critical infrastructure sectors covers, its lead agency, cyber threats, incidents, rules, and classroom hooks.">
+<meta property="og:title" content="Cyber primer: CISA&#x27;s 16 critical infrastructure sectors — Pricing the Breach">
+<meta property="og:description" content="What each of CISA&#x27;s 16 critical infrastructure sectors covers, its lead agency, cyber threats, incidents, rules, and classroom hooks.">
+<meta name="theme-color" content="#07060d">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 32 32&#x27;&gt;&lt;rect width=&#x27;32&#x27; height=&#x27;32&#x27; rx=&#x27;8&#x27; fill=&#x27;%2307060d&#x27;/&gt;&lt;path d=&#x27;M5 13 L10 12 L14 14 L16 12.5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23ece6d8&#x27; stroke-width=&#x27;2.2&#x27; stroke-linecap=&#x27;round&#x27;/&gt;&lt;path d=&#x27;M16 12.5 L19 19 L23 20 L27 19&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23ffb547&#x27; stroke-width=&#x27;2.2&#x27; stroke-linecap=&#x27;round&#x27;/&gt;&lt;/svg&gt;">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<div class="aurora" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
+<nav class="nav" aria-label="Site">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="rgba(236,230,216,.25)"/>
+<path d="M5 13 L10 12 L14 14 L16 12.5" fill="none" stroke="#ece6d8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16 12.5 L19 19 L23 20 L27 19" fill="none" stroke="#ffb547" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="16" y1="6" x2="16" y2="26" stroke="#ffb547" stroke-width="1" stroke-dasharray="2 2"/></svg><span>Pricing <em>the Breach</em></span></a>
+<div class="nav-links"><a href="index.html">The study</a><a href="sectors.html" aria-current="page">16 sectors</a>
+<a href="https://www.ncyte.net/resources/events/cyad-summit-cybersecurity-across-disciplines/cyad-call-for-proposals" target="_blank" rel="noopener">CyAD 2027 CFP ↗</a><a href="https://github.com/clarkngo/pricing-the-breach" target="_blank" rel="noopener">Code ↗</a></div>
+</nav>
 
-<div class=note><b>What the data can't see:</b> 6 of 16 sectors have no Item 1.05 filings
-(Chemical, Dams, Emergency Services, Government Services and Facilities, Nuclear Reactors, Materials, and Waste, Water and Wastewater Systems). SEC disclosures cover publicly traded companies, but dams, water utilities, 911 centers,
-and government services are mostly run by public agencies. For those sectors, sources such as CISA advisories,
-state breach reports, and HHS's breach portal are needed. That gap is itself a finding worth presenting.</div>
+<header class="hero wrap">
+ <div>
+  <div class="eyebrow reveal">Primer · CISA critical infrastructure</div>
+  <h1 class="reveal">Sixteen sectors that keep the <em>lights</em> on</h1>
+  <p class="dek reveal">A briefing on each sector: what it covers, which federal agency leads it, the main cyber threats,
+  incidents worth teaching, the rules that apply, and a classroom hook. Grouped by the six sector categories in the
+  CyAD 2027 Call for Proposals, with what our SEC disclosure data shows for each.</p>
+  <div class="meta reveal"><span>Sectors <b>16</b></span><span>CyAD categories <b>6</b></span>
+  <span>With filings <b>10</b></span><span>Unseen <b>6</b></span></div>
+  <div class="btns reveal"><a class="btn" href="#overview">Browse the sectors ↓</a><a class="btn ghost" href="index.html">← The study</a></div>
+ </div>
+ <div class="specimen reveal" aria-hidden="true">
+<span class="label l1">Specimen · 16 sectors</span>
+<span class="label l2"><b>10</b> seen · 6 unseen by SEC data</span>
+<span class="label l3">CISA</span><span class="label l4">CyAD 2027</span>
+<svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="104" fill="none" stroke="rgba(236,230,216,.08)"/>
+<circle class="spec-pulse" cx="150" cy="150" r="7" fill="#ffb547"/><line x1='150' y1='150' x2='150.0' y2='46.0' stroke='rgba(236,230,216,0.06)'/><circle cx='150.0' cy='46.0' r='5' fill='none' stroke='#8f88a3' stroke-dasharray='2 2'><title>Dams: no filings</title></circle><line x1='150' y1='150' x2='189.8' y2='53.9' stroke='rgba(236,230,216,0.16)'/><circle cx='189.8' cy='53.9' r='6.5' fill='#d4801c' stroke='#07060d' stroke-width='2'><title>Energy: 2 filings</title></circle><line x1='150' y1='150' x2='223.5' y2='76.5' stroke='rgba(236,230,216,0.06)'/><circle cx='223.5' cy='76.5' r='5' fill='none' stroke='#8f88a3' stroke-dasharray='2 2'><title>Nuclear Reactors, Materials, and Waste: no filings</title></circle><line x1='150' y1='150' x2='246.1' y2='110.2' stroke='rgba(236,230,216,0.06)'/><circle cx='246.1' cy='110.2' r='5' fill='none' stroke='#8f88a3' stroke-dasharray='2 2'><title>Water and Wastewater Systems: no filings</title></circle><line x1='150' y1='150' x2='254.0' y2='150.0' stroke='rgba(236,230,216,0.16)'/><circle cx='254.0' cy='150.0' r='10.2' fill='#d4801c' stroke='#07060d' stroke-width='2'><title>Critical Manufacturing: 7 filings</title></circle><line x1='150' y1='150' x2='246.1' y2='189.8' stroke='rgba(236,230,216,0.16)'/><circle cx='246.1' cy='189.8' r='5.8' fill='#d4801c' stroke='#07060d' stroke-width='2'><title>Defense Industrial Base: 1 filings</title></circle><line x1='150' y1='150' x2='223.5' y2='223.5' stroke='rgba(236,230,216,0.16)'/><circle cx='223.5' cy='223.5' r='6.5' fill='#d4801c' stroke='#07060d' stroke-width='2'><title>Transportation Systems: 2 filings</title></circle><line x1='150' y1='150' x2='189.8' y2='246.1' stroke='rgba(236,230,216,0.16)'/><circle cx='189.8' cy='246.1' r='7.2' fill='#d4801c' stroke='#07060d' stroke-width='2'><title>Communications: 3 filings</title></circle><line x1='150' y1='150' x2='150.0' y2='254.0' stroke='rgba(236,230,216,0.16)'/><circle cx='150.0' cy='254.0' r='11.0' fill='#d4801c' stroke='#07060d' stroke-width='2'><title>Information Technology: 8 filings</title></circle><line x1='150' y1='150' x2='110.2' y2='246.1' stroke='rgba(236,230,216,0.06)'/><circle cx='110.2' cy='246.1' r='5' fill='none' stroke='#8f88a3' stroke-dasharray='2 2'><title>Emergency Services: no filings</title></circle><line x1='150' y1='150' x2='76.5' y2='223.5' stroke='rgba(236,230,216,0.06)'/><circle cx='76.5' cy='223.5' r='5' fill='none' stroke='#8f88a3' stroke-dasharray='2 2'><title>Government Services and Facilities: no filings</title></circle><line x1='150' y1='150' x2='53.9' y2='189.8' stroke='rgba(236,230,216,0.16)'/><circle cx='53.9' cy='189.8' r='15.5' fill='#d4801c' stroke='#07060d' stroke-width='2'><title>Healthcare and Public Health: 14 filings</title></circle><line x1='150' y1='150' x2='46.0' y2='150.0' stroke='rgba(236,230,216,0.16)'/><circle cx='46.0' cy='150.0' r='11.0' fill='#d4801c' stroke='#07060d' stroke-width='2'><title>Commercial Facilities: 8 filings</title></circle><line x1='150' y1='150' x2='53.9' y2='110.2' stroke='rgba(236,230,216,0.16)'/><circle cx='53.9' cy='110.2' r='14.0' fill='#d4801c' stroke='#07060d' stroke-width='2'><title>Financial Services: 12 filings</title></circle><line x1='150' y1='150' x2='76.5' y2='76.5' stroke='rgba(236,230,216,0.06)'/><circle cx='76.5' cy='76.5' r='5' fill='none' stroke='#8f88a3' stroke-dasharray='2 2'><title>Chemical: no filings</title></circle><line x1='150' y1='150' x2='110.2' y2='53.9' stroke='rgba(236,230,216,0.16)'/><circle cx='110.2' cy='53.9' r='8.0' fill='#d4801c' stroke='#07060d' stroke-width='2'><title>Food and Agriculture: 4 filings</title></circle></svg></div>
+</header>
 
-<h2>Overview</h2>
-<div class=scroll><table><thead><tr><th>CISA sector</th><th>CyAD category</th><th>Sector Risk Management Agency</th><th>Item 1.05 filings</th></tr></thead>
-<tbody><tr><td><a href='#dams'>Dams</a></td><td>Energy and Utilities</td><td>CISA</td><td class=n>—</td></tr><tr><td><a href='#energy'>Energy</a></td><td>Energy and Utilities</td><td>Department of Energy</td><td class=n>2</td></tr><tr><td><a href='#nuclear-reactors-materials-and-waste'>Nuclear Reactors, Materials, and Waste</a></td><td>Energy and Utilities</td><td>CISA</td><td class=n>—</td></tr><tr><td><a href='#water-and-wastewater-systems'>Water and Wastewater Systems</a></td><td>Energy and Utilities</td><td>Environmental Protection Agency</td><td class=n>—</td></tr><tr><td><a href='#critical-manufacturing'>Critical Manufacturing</a></td><td>Transportation, Manufacturing, and Supply Chain</td><td>CISA</td><td class=n>7</td></tr><tr><td><a href='#defense-industrial-base'>Defense Industrial Base</a></td><td>Transportation, Manufacturing, and Supply Chain</td><td>Department of Defense</td><td class=n>1</td></tr><tr><td><a href='#transportation-systems'>Transportation Systems</a></td><td>Transportation, Manufacturing, and Supply Chain</td><td>DHS (TSA and U.S. Coast Guard) and Department of Transportation</td><td class=n>2</td></tr><tr><td><a href='#communications'>Communications</a></td><td>Communication and Technology</td><td>CISA</td><td class=n>3</td></tr><tr><td><a href='#information-technology'>Information Technology</a></td><td>Communication and Technology</td><td>CISA</td><td class=n>8</td></tr><tr><td><a href='#emergency-services'>Emergency Services</a></td><td>Healthcare, and Public and Emergency Services</td><td>CISA</td><td class=n>—</td></tr><tr><td><a href='#government-services-and-facilities'>Government Services and Facilities</a></td><td>Healthcare, and Public and Emergency Services</td><td>GSA and DHS (Federal Protective Service); election infrastructure and education facilities are subsectors</td><td class=n>—</td></tr><tr><td><a href='#healthcare-and-public-health'>Healthcare and Public Health</a></td><td>Healthcare, and Public and Emergency Services</td><td>Department of Health and Human Services</td><td class=n>14</td></tr><tr><td><a href='#commercial-facilities'>Commercial Facilities</a></td><td>Finance and Commercial</td><td>CISA</td><td class=n>8</td></tr><tr><td><a href='#financial-services'>Financial Services</a></td><td>Finance and Commercial</td><td>Department of the Treasury</td><td class=n>12</td></tr><tr><td><a href='#chemical'>Chemical</a></td><td>Food and Agriculture</td><td>CISA</td><td class=n>—</td></tr><tr><td><a href='#food-and-agriculture'>Food and Agriculture</a></td><td>Food and Agriculture</td><td>USDA and HHS (FDA)</td><td class=n>4</td></tr></tbody></table></div>
-<p class=sub>Sector Risk Management Agencies follow National Security Memorandum 22 (April 2024), which replaced PPD-21.
-Confirm against <a href="https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/national-security-memorandum-critical-infrastructure-security-and-resilience" target="_blank" rel="noopener">CISA's NSM-22 page</a> before citing. Filers are mapped to
-sectors from SIC codes plus documented judgment calls (<code>src/sectors.py</code>).</p>
+<main class="article">
+ <p class="lead reveal">CISA names sixteen sectors whose failure would weaken national security, the economy, or public health.
+ They depend on each other: water needs power, power needs communications, and nearly every sector needs IT.
+ Teaching cybersecurity across disciplines starts with knowing where each program's students will work.</p>
 
-<p class=tools><button type=button onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">Expand all</button>
-<button type=button onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">Collapse all</button></p>
-<h2 id='energy-and-utilities'>Energy and Utilities</h2><details class=card id="dams"><summary><span class=t>Dams</span>
-<span class=tag>SRMA: CISA</span><span class=tag>0 filings</span></summary>
+ <div class="note rose reveal"><div class="h">What the data can't see</div><p>6 of the 16 sectors have no Item 1.05
+ filings: Chemical, Dams, Emergency Services, Government Services and Facilities, Nuclear Reactors, Materials, and Waste, Water and Wastewater Systems. SEC disclosures cover publicly traded companies, but dams, water utilities, 911 centers,
+ and government services are mostly run by public agencies. For those sectors, use CISA advisories, state breach reports,
+ and sector incident data. The gap is itself a finding worth presenting.</p></div>
+
+ <h2 class="reveal" id="overview"><span class="num">Overview</span>The sixteen, <em>at a glance</em></h2>
+ <div class="toc reveal"><a class=chip href='#energy-and-utilities'>Energy and Utilities <span class=ct>4</span></a><a class=chip href='#transportation-manufacturing-and-supply-chain'>Transportation, Manufacturing, and Supply Chain <span class=ct>3</span></a><a class=chip href='#communication-and-technology'>Communication and Technology <span class=ct>2</span></a><a class=chip href='#healthcare-and-public-and-emergency-services'>Healthcare, and Public and Emergency Services <span class=ct>3</span></a><a class=chip href='#finance-and-commercial'>Finance and Commercial <span class=ct>2</span></a><a class=chip href='#food-and-agriculture'>Food and Agriculture <span class=ct>2</span></a></div>
+ <div class="tablewrap reveal" style="margin-top:1.4rem"><table class="sortable"><thead><tr>
+ <th scope=col><button class=sortbtn type=button>CISA sector</button></th><th scope=col><button class=sortbtn type=button>CyAD category</button></th>
+ <th scope=col><button class=sortbtn type=button>Lead agency</button></th><th scope=col><button class=sortbtn type=button>Filings</button></th></tr></thead>
+ <tbody><tr><td><a href='#dams'>Dams</a></td><td>Energy and Utilities</td><td>CISA</td><td class=n data-v='0'>—</td></tr><tr><td><a href='#energy'>Energy</a></td><td>Energy and Utilities</td><td>Department of Energy</td><td class=n data-v='2'>2</td></tr><tr><td><a href='#nuclear-reactors-materials-and-waste'>Nuclear Reactors, Materials, and Waste</a></td><td>Energy and Utilities</td><td>CISA</td><td class=n data-v='0'>—</td></tr><tr><td><a href='#water-and-wastewater-systems'>Water and Wastewater Systems</a></td><td>Energy and Utilities</td><td>Environmental Protection Agency</td><td class=n data-v='0'>—</td></tr><tr><td><a href='#critical-manufacturing'>Critical Manufacturing</a></td><td>Transportation, Manufacturing, and Supply Chain</td><td>CISA</td><td class=n data-v='7'>7</td></tr><tr><td><a href='#defense-industrial-base'>Defense Industrial Base</a></td><td>Transportation, Manufacturing, and Supply Chain</td><td>Department of Defense</td><td class=n data-v='1'>1</td></tr><tr><td><a href='#transportation-systems'>Transportation Systems</a></td><td>Transportation, Manufacturing, and Supply Chain</td><td>DHS (TSA and U.S. Coast Guard) and Department of Transportation</td><td class=n data-v='2'>2</td></tr><tr><td><a href='#communications'>Communications</a></td><td>Communication and Technology</td><td>CISA</td><td class=n data-v='3'>3</td></tr><tr><td><a href='#information-technology'>Information Technology</a></td><td>Communication and Technology</td><td>CISA</td><td class=n data-v='8'>8</td></tr><tr><td><a href='#emergency-services'>Emergency Services</a></td><td>Healthcare, and Public and Emergency Services</td><td>CISA</td><td class=n data-v='0'>—</td></tr><tr><td><a href='#government-services-and-facilities'>Government Services and Facilities</a></td><td>Healthcare, and Public and Emergency Services</td><td>GSA and DHS (Federal Protective Service); election infrastructure and education facilities are subsectors</td><td class=n data-v='0'>—</td></tr><tr><td><a href='#healthcare-and-public-health'>Healthcare and Public Health</a></td><td>Healthcare, and Public and Emergency Services</td><td>Department of Health and Human Services</td><td class=n data-v='14'>14</td></tr><tr><td><a href='#commercial-facilities'>Commercial Facilities</a></td><td>Finance and Commercial</td><td>CISA</td><td class=n data-v='8'>8</td></tr><tr><td><a href='#financial-services'>Financial Services</a></td><td>Finance and Commercial</td><td>Department of the Treasury</td><td class=n data-v='12'>12</td></tr><tr><td><a href='#chemical'>Chemical</a></td><td>Food and Agriculture</td><td>CISA</td><td class=n data-v='0'>—</td></tr><tr><td><a href='#food-and-agriculture'>Food and Agriculture</a></td><td>Food and Agriculture</td><td>USDA and HHS (FDA)</td><td class=n data-v='4'>4</td></tr></tbody></table></div>
+ <p class="muted reveal" style="font-size:.88rem">Lead agencies (Sector Risk Management Agencies) follow National Security Memorandum 22
+ (April 2024), which replaced PPD-21. Confirm against <a href="https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/national-security-memorandum-critical-infrastructure-security-and-resilience" target="_blank" rel="noopener">CISA's NSM-22 page ↗</a> before citing.
+ Filers are mapped from SIC codes plus documented judgment calls in <code>src/sectors.py</code>.</p>
+ <div class="tools reveal"><button type=button data-expand="1">Expand all</button><button type=button data-expand="0">Collapse all</button></div>
+
+ <div class="cat-head reveal" id="energy-and-utilities"><h2><span class="num">Category I of VI · CyAD 2027</span>Energy and Utilities</h2>
+<p>Dams, Energy, Nuclear Reactors, Materials, and Waste, Water and Wastewater Systems</p></div><details class="sector reveal" id="dams"><summary>
+<span class="sname">Dams<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · CISA</span>
+<span class="count"><b class="zero">0</b><span>filings</span></span>
+</summary><div class="body">
 <p>Dams, levees, navigation locks, hydropower facilities, and mine tailings impoundments. The National Inventory of Dams lists more than 90,000 U.S. dams.</p>
-<p><b>Why cyber matters here:</b> SCADA systems operate gates and spillways, often with remote access, and many owners are small public agencies with little security staff.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Remote access to control systems</li><li>Ransomware at owning agencies</li><li>Reconnaissance by nation-state actors</li></ul></div><div><h4>Rules and standards</h4><ul><li>FERC dam safety program (hydropower)</li><li>NERC CIP where dams are part of the bulk electric system</li></ul></div></div>
+<p><b>Why cyber matters here.</b> SCADA systems operate gates and spillways, often with remote access, and many owners are small public agencies with little security staff.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Remote access to control systems</li><li>Ransomware at owning agencies</li><li>Reconnaissance by nation-state actors</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>FERC dam safety program (hydropower)</li><li>NERC CIP where dams are part of the bulk electric system</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2013: Iranian actors accessed the SCADA system of the Bowman Avenue Dam in Rye Brook, New York. The DOJ indicted them in 2016.</li></ul>
-<h4>Classroom hook</h4><p>Map every remote-access path into a small municipal dam&#x27;s control system and decide which to remove.</p>
-<p class=sub><b>Programs to reach:</b> Civil engineering, Water resources, Emergency management</p>
-<p class=data><b>In our data:</b> no Item 1.05 filings. Most owners in this sector are public agencies or private firms outside SEC reporting, so market data cannot see them.</p></details><details class=card id="energy"><summary><span class=t>Energy</span>
-<span class=tag>SRMA: Department of Energy</span><span class=tag>2 filings</span></summary>
+<h4>Classroom hook</h4><p class="hook">Map every remote-access path into a small municipal dam&#x27;s control system and decide which to remove.</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Civil engineering, Water resources, Emergency management</p>
+<div class='note rose data'><div class=h>In our data</div><p>No Item 1.05 filings. Most operators here are public agencies or private firms outside SEC reporting, so market data cannot see this sector.</p></div></div></details><details class="sector reveal" id="energy"><summary>
+<span class="sname">Energy<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · Department of Energy</span>
+<span class="count"><b class="">2</b><span>filings</span></span>
+</summary><div class="body">
 <p>Electricity generation, transmission, and distribution, plus oil and natural gas production, refining, and pipelines.</p>
-<p><b>Why cyber matters here:</b> Grid and pipeline control systems are prime nation-state targets because outages cascade into every other sector.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Nation-state pre-positioning in operational networks (for example, Volt Typhoon)</li><li>Ransomware</li><li>Attacks on industrial control systems</li></ul></div><div><h4>Rules and standards</h4><ul><li>NERC CIP standards (bulk electric system)</li><li>TSA security directives for pipelines (since 2021)</li></ul></div></div>
+<p><b>Why cyber matters here.</b> Grid and pipeline control systems are prime nation-state targets because outages cascade into every other sector.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Nation-state pre-positioning in operational networks (for example, Volt Typhoon)</li><li>Ransomware</li><li>Attacks on industrial control systems</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>NERC CIP standards (bulk electric system)</li><li>TSA security directives for pipelines (since 2021)</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2021: DarkSide ransomware led Colonial Pipeline to shut down its pipeline for several days. The company paid about $4.4M in ransom.</li><li>2015 and 2016: cyberattacks cut power to customers in Ukraine.</li></ul>
-<h4>Classroom hook</h4><p>Trace how an IT-only ransomware incident still led Colonial to stop pipeline operations, then discuss billing systems as a single point of failure.</p>
-<p class=sub><b>Programs to reach:</b> Electrical and energy technology, Utility operations, Petroleum engineering</p>
-<p class=data><b>In our data:</b> 2 Item 1.05 filings. 1 analyzed; too few for a sector average.<br><span class=sub>Halliburton Co (2024-09), Englobal Corp (2024-12)</span></p></details><details class=card id="nuclear-reactors-materials-and-waste"><summary><span class=t>Nuclear Reactors, Materials, and Waste</span>
-<span class=tag>SRMA: CISA</span><span class=tag>0 filings</span></summary>
+<h4>Classroom hook</h4><p class="hook">Trace how an IT-only ransomware incident still led Colonial to stop pipeline operations, then discuss billing systems as a single point of failure.</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Electrical and energy technology, Utility operations, Petroleum engineering</p>
+<div class='note data'><div class=h>In our data</div><p>2 Item 1.05 filings. 1 analyzed, too few for a sector average.<br><span class=muted style='font-size:.88rem'>Halliburton Co (2024-09), Englobal Corp (2024-12)</span></p></div></div></details><details class="sector reveal" id="nuclear-reactors-materials-and-waste"><summary>
+<span class="sname">Nuclear Reactors, Materials, and Waste<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · CISA</span>
+<span class="count"><b class="zero">0</b><span>filings</span></span>
+</summary><div class="body">
 <p>Power and research reactors, nuclear fuel and materials, medical and industrial radioactive sources, and waste.</p>
-<p><b>Why cyber matters here:</b> Digital instrumentation and control systems, together with strict physical security, make insider and supply-chain risks central.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Nation-state targeting</li><li>Insider threat</li><li>Malware crossing into plant networks through removable media or links</li></ul></div><div><h4>Rules and standards</h4><ul><li>NRC cyber security rule for power reactors (10 CFR 73.54)</li></ul></div></div>
+<p><b>Why cyber matters here.</b> Digital instrumentation and control systems, together with strict physical security, make insider and supply-chain risks central.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Nation-state targeting</li><li>Insider threat</li><li>Malware crossing into plant networks through removable media or links</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>NRC cyber security rule for power reactors (10 CFR 73.54)</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2003: The Slammer worm entered the Davis-Besse plant&#x27;s network and disabled a safety parameter display system for hours. The reactor was offline at the time.</li><li>About 2010: Stuxnet sabotaged uranium-enrichment centrifuges in Iran.</li></ul>
-<h4>Classroom hook</h4><p>Debate the myth of the air gap: list every way data enters a &#x27;disconnected&#x27; network.</p>
-<p class=sub><b>Programs to reach:</b> Nuclear technology, Radiologic technology, Physics</p>
-<p class=data><b>In our data:</b> no Item 1.05 filings. Most owners in this sector are public agencies or private firms outside SEC reporting, so market data cannot see them.</p></details><details class=card id="water-and-wastewater-systems"><summary><span class=t>Water and Wastewater Systems</span>
-<span class=tag>SRMA: Environmental Protection Agency</span><span class=tag>0 filings</span></summary>
+<h4>Classroom hook</h4><p class="hook">Debate the myth of the air gap: list every way data enters a &#x27;disconnected&#x27; network.</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Nuclear technology, Radiologic technology, Physics</p>
+<div class='note rose data'><div class=h>In our data</div><p>No Item 1.05 filings. Most operators here are public agencies or private firms outside SEC reporting, so market data cannot see this sector.</p></div></div></details><details class="sector reveal" id="water-and-wastewater-systems"><summary>
+<span class="sname">Water and Wastewater Systems<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · Environmental Protection Agency</span>
+<span class="count"><b class="zero">0</b><span>filings</span></span>
+</summary><div class="body">
 <p>Drinking-water and wastewater utilities, most of them small and publicly owned.</p>
-<p><b>Why cyber matters here:</b> Many utilities have internet-exposed controllers with default passwords and little or no security staff.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Internet-exposed PLCs and HMIs</li><li>Ransomware</li><li>Insider misuse of remote access</li></ul></div><div><h4>Rules and standards</h4><ul><li>America&#x27;s Water Infrastructure Act of 2018 (risk and resilience assessments)</li><li>EPA&#x27;s 2023 plan to add cyber to sanitary surveys was withdrawn after a legal challenge</li></ul></div></div>
+<p><b>Why cyber matters here.</b> Many utilities have internet-exposed controllers with default passwords and little or no security staff.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Internet-exposed PLCs and HMIs</li><li>Ransomware</li><li>Insider misuse of remote access</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>America&#x27;s Water Infrastructure Act of 2018 (risk and resilience assessments)</li><li>EPA&#x27;s 2023 plan to add cyber to sanitary surveys was withdrawn after a legal challenge</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2023: Iran-linked &#x27;CyberAv3ngers&#x27; defaced Unitronics controllers at the Municipal Water Authority of Aliquippa, Pennsylvania, and at other utilities.</li><li>2024: American Water Works, the largest U.S. regulated water utility, paused its customer billing portal after a cyberattack.</li></ul>
-<h4>Classroom hook</h4><p>Find the default-credential and exposure problems in a mock water-plant PLC, then write a one-page fix list for a small-town utility board.</p>
-<p class=sub><b>Programs to reach:</b> Water and wastewater technology, Environmental science, Civil engineering</p>
-<p class=data><b>In our data:</b> no Item 1.05 filings. Most owners in this sector are public agencies or private firms outside SEC reporting, so market data cannot see them.</p></details><h2 id='transportation-manufacturing-and-supply-chain'>Transportation, Manufacturing, and Supply Chain</h2><details class=card id="critical-manufacturing"><summary><span class=t>Critical Manufacturing</span>
-<span class=tag>SRMA: CISA</span><span class=tag>7 filings</span></summary>
+<h4>Classroom hook</h4><p class="hook">Find the default-credential and exposure problems in a mock water-plant PLC, then write a one-page fix list for a small-town utility board.</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Water and wastewater technology, Environmental science, Civil engineering</p>
+<div class='note rose data'><div class=h>In our data</div><p>No Item 1.05 filings. Most operators here are public agencies or private firms outside SEC reporting, so market data cannot see this sector.</p></div></div></details><div class="cat-head reveal" id="transportation-manufacturing-and-supply-chain"><h2><span class="num">Category II of VI · CyAD 2027</span>Transportation, Manufacturing, and Supply Chain</h2>
+<p>Critical Manufacturing, Defense Industrial Base, Transportation Systems</p></div><details class="sector reveal" id="critical-manufacturing"><summary>
+<span class="sname">Critical Manufacturing<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · CISA</span>
+<span class="count"><b class="">7</b><span>filings</span></span>
+</summary><div class="body">
 <p>Primary metals, machinery, electrical equipment, and transportation equipment manufacturing.</p>
-<p><b>Why cyber matters here:</b> Plants run on PLCs, robotics, and tightly timed supply chains. Ransomware on business IT often stops production because operations depend on scheduling and ERP systems.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Ransomware that halts plants</li><li>Intellectual property theft</li><li>Compromised suppliers and remote-access vendors</li></ul></div><div><h4>Rules and standards</h4><ul><li>No sector-wide cyber mandate; NIST Cybersecurity Framework 2.0 is the common reference</li><li>ISA/IEC 62443</li></ul></div></div>
+<p><b>Why cyber matters here.</b> Plants run on PLCs, robotics, and tightly timed supply chains. Ransomware on business IT often stops production because operations depend on scheduling and ERP systems.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Ransomware that halts plants</li><li>Intellectual property theft</li><li>Compromised suppliers and remote-access vendors</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>No sector-wide cyber mandate; NIST Cybersecurity Framework 2.0 is the common reference</li><li>ISA/IEC 62443</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2019: LockerGoga ransomware forced aluminum producer Norsk Hydro to run plants manually. Losses ran to tens of millions of dollars, and Hydro became a model for transparent response.</li><li>2025: Nucor halted some steel operations after a cyber incident (Item 1.05 filing in this dataset).</li></ul>
-<h4>Classroom hook</h4><p>In a PLC lab, segment a flat network into zones and conduits, then show what an infected office laptop can still reach.</p>
-<p class=sub><b>Programs to reach:</b> Advanced manufacturing, Mechatronics, Industrial engineering</p>
-<p class=data><b>In our data:</b> 7 Item 1.05 filings. Mean 3-day abnormal return for the 3 analyzed filers: <b>-2.8%</b>.<br><span class=sub>Key Tronic Corp (2024-05), Meta Materials Inc. (2024-08), Sensata Technologies Holding Plc (2025-04), Nucor Corp (2025-05), Data I/O Corp (2025-08), Data I/O Corp (2025-09), Trio-Tech International (2026-03)</span></p></details><details class=card id="defense-industrial-base"><summary><span class=t>Defense Industrial Base</span>
-<span class=tag>SRMA: Department of Defense</span><span class=tag>1 filing</span></summary>
+<h4>Classroom hook</h4><p class="hook">In a PLC lab, segment a flat network into zones and conduits, then show what an infected office laptop can still reach.</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Advanced manufacturing, Mechatronics, Industrial engineering</p>
+<div class='note data'><div class=h>In our data</div><p>7 Item 1.05 filings. Average 3−day abnormal return across the 3 analyzed firms: <b>−2.8%</b>.<br><span class=muted style='font-size:.88rem'>Key Tronic Corp (2024-05), Meta Materials Inc. (2024-08), Sensata Technologies Holding Plc (2025-04), Nucor Corp (2025-05), Data I/O Corp (2025-08), Data I/O Corp (2025-09), Trio-Tech International (2026-03)</span></p></div></div></details><details class="sector reveal" id="defense-industrial-base"><summary>
+<span class="sname">Defense Industrial Base<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · Department of Defense</span>
+<span class="count"><b class="">1</b><span>filing</span></span>
+</summary><div class="body">
 <p>More than 100,000 companies and subcontractors that design, produce, and maintain military systems and components.</p>
-<p><b>Why cyber matters here:</b> Contractors hold Controlled Unclassified Information (CUI) about weapons programs. Small subcontractors are often the weakest link in the chain.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Nation-state espionage</li><li>Theft of CUI and design data</li><li>Supply-chain compromise</li></ul></div><div><h4>Rules and standards</h4><ul><li>DFARS 252.204-7012 (NIST SP 800-171)</li><li>CMMC program: 32 CFR Part 170 effective December 2024, contract clauses phased in from November 2025</li></ul></div></div>
+<p><b>Why cyber matters here.</b> Contractors hold Controlled Unclassified Information (CUI) about weapons programs. Small subcontractors are often the weakest link in the chain.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Nation-state espionage</li><li>Theft of CUI and design data</li><li>Supply-chain compromise</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>DFARS 252.204-7012 (NIST SP 800-171)</li><li>CMMC program: 32 CFR Part 170 effective December 2024, contract clauses phased in from November 2025</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2016: Chinese national Su Bin pleaded guilty to conspiring to steal F-35, F-22, and C-17 data from U.S. defense contractors.</li><li>2025: National Presto Industries, whose largest segment is defense, filed an Item 1.05 disclosure (in this dataset).</li></ul>
-<h4>Classroom hook</h4><p>Business and engineering students label a set of documents as CUI or not, then map one CUI workflow to NIST SP 800-171 controls.</p>
-<p class=sub><b>Programs to reach:</b> Engineering, Supply chain management, Contract management, Aviation</p>
-<p class=data><b>In our data:</b> 1 Item 1.05 filing. 1 analyzed; too few for a sector average.<br><span class=sub>National Presto Industries Inc (2025-03)</span></p></details><details class=card id="transportation-systems"><summary><span class=t>Transportation Systems</span>
-<span class=tag>SRMA: DHS (TSA and U.S. Coast Guard) and Department of Transportation</span><span class=tag>2 filings</span></summary>
+<h4>Classroom hook</h4><p class="hook">Business and engineering students label a set of documents as CUI or not, then map one CUI workflow to NIST SP 800-171 controls.</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Engineering, Supply chain management, Contract management, Aviation</p>
+<div class='note data'><div class=h>In our data</div><p>1 Item 1.05 filing. 1 analyzed, too few for a sector average.<br><span class=muted style='font-size:.88rem'>National Presto Industries Inc (2025-03)</span></p></div></div></details><details class="sector reveal" id="transportation-systems"><summary>
+<span class="sname">Transportation Systems<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · DHS (TSA and U.S. Coast Guard) and Department of Transportation</span>
+<span class="count"><b class="">2</b><span>filings</span></span>
+</summary><div class="body">
 <p>Aviation, highways and trucking, maritime, mass transit and passenger rail, freight rail, pipelines, and postal and shipping.</p>
-<p><b>Why cyber matters here:</b> Ports, airports, and logistics firms coordinate thousands of parties in real time. Outages strand people and freight immediately.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Ransomware at ports, airports, and logistics firms</li><li>GPS spoofing and jamming</li><li>Attacks on rail and vehicle control systems</li></ul></div><div><h4>Rules and standards</h4><ul><li>TSA security directives (pipelines, rail, aviation)</li><li>U.S. Coast Guard maritime cybersecurity rule (2025)</li></ul></div></div>
+<p><b>Why cyber matters here.</b> Ports, airports, and logistics firms coordinate thousands of parties in real time. Outages strand people and freight immediately.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Ransomware at ports, airports, and logistics firms</li><li>GPS spoofing and jamming</li><li>Attacks on rail and vehicle control systems</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>TSA security directives (pipelines, rail, aviation)</li><li>U.S. Coast Guard maritime cybersecurity rule (2025)</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2024: Rhysida ransomware at the Port of Seattle disrupted Seattle-Tacoma International Airport systems for weeks.</li><li>2017: NotPetya shut down Maersk&#x27;s IT worldwide and disrupted container terminals.</li></ul>
-<h4>Classroom hook</h4><p>Rebuild an airport&#x27;s baggage and check-in flow after a ransomware attack, using the local Port of Seattle incident.</p>
-<p class=sub><b>Programs to reach:</b> Aviation, Logistics, Automotive technology, Maritime</p>
-<p class=data><b>In our data:</b> 2 Item 1.05 filings. 1 analyzed; too few for a sector average.<br><span class=sub>Radiant Logistics, Inc (2024-03), Zoomcar Holdings, Inc. (2025-06)</span></p></details><h2 id='communication-and-technology'>Communication and Technology</h2><details class=card id="communications"><summary><span class=t>Communications</span>
-<span class=tag>SRMA: CISA</span><span class=tag>3 filings</span></summary>
+<h4>Classroom hook</h4><p class="hook">Rebuild an airport&#x27;s baggage and check-in flow after a ransomware attack, using the local Port of Seattle incident.</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Aviation, Logistics, Automotive technology, Maritime</p>
+<div class='note data'><div class=h>In our data</div><p>2 Item 1.05 filings. 1 analyzed, too few for a sector average.<br><span class=muted style='font-size:.88rem'>Radiant Logistics, Inc (2024-03), Zoomcar Holdings, Inc. (2025-06)</span></p></div></div></details><div class="cat-head reveal" id="communication-and-technology"><h2><span class="num">Category III of VI · CyAD 2027</span>Communication and Technology</h2>
+<p>Communications, Information Technology</p></div><details class="sector reveal" id="communications"><summary>
+<span class="sname">Communications<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · CISA</span>
+<span class="count"><b class="">3</b><span>filings</span></span>
+</summary><div class="body">
 <p>Wireline, wireless, satellite, cable, and broadcast networks. Nearly every other sector depends on them.</p>
-<p><b>Why cyber matters here:</b> Carriers hold call records, location data, and lawful-intercept systems, which makes them prime espionage targets. Identity tied to phone numbers enables account takeover elsewhere.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Nation-state intrusion into carrier networks</li><li>SIM swapping</li><li>Routing (BGP) hijacks</li><li>Bulk customer-record theft</li></ul></div><div><h4>Rules and standards</h4><ul><li>FCC CPNI rules, including data-breach reporting (updated December 2023)</li><li>CALEA (lawful intercept)</li><li>SEC Item 1.05 for public carriers</li></ul></div></div>
+<p><b>Why cyber matters here.</b> Carriers hold call records, location data, and lawful-intercept systems, which makes them prime espionage targets. Identity tied to phone numbers enables account takeover elsewhere.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Nation-state intrusion into carrier networks</li><li>SIM swapping</li><li>Routing (BGP) hijacks</li><li>Bulk customer-record theft</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>FCC CPNI rules, including data-breach reporting (updated December 2023)</li><li>CALEA (lawful intercept)</li><li>SEC Item 1.05 for public carriers</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2024: &#x27;Salt Typhoon&#x27;, a PRC-linked group, was found inside several U.S. telecom carriers, including systems used for lawful intercept.</li><li>2024: AT&amp;T disclosed theft of customer call and text records from a third-party cloud platform (Item 1.05 filing in this dataset).</li></ul>
-<h4>Classroom hook</h4><p>Walk through how a SIM swap defeats text-message two-factor authentication, then redesign the account-recovery process.</p>
-<p class=sub><b>Programs to reach:</b> Telecommunications, Electronics, Networking</p>
-<p class=data><b>In our data:</b> 3 Item 1.05 filings. 1 analyzed; too few for a sector average.<br><span class=sub>Frontier Communications Parent, Inc. (2024-04), At&amp;T Inc. (2024-07), Wytec International Inc (2025-08)</span></p></details><details class=card id="information-technology"><summary><span class=t>Information Technology</span>
-<span class=tag>SRMA: CISA</span><span class=tag>8 filings</span></summary>
+<h4>Classroom hook</h4><p class="hook">Walk through how a SIM swap defeats text-message two-factor authentication, then redesign the account-recovery process.</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Telecommunications, Electronics, Networking</p>
+<div class='note data'><div class=h>In our data</div><p>3 Item 1.05 filings. 1 analyzed, too few for a sector average.<br><span class=muted style='font-size:.88rem'>Frontier Communications Parent, Inc. (2024-04), At&amp;T Inc. (2024-07), Wytec International Inc (2025-08)</span></p></div></div></details><details class="sector reveal" id="information-technology"><summary>
+<span class="sname">Information Technology<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · CISA</span>
+<span class="count"><b class="">8</b><span>filings</span></span>
+</summary><div class="body">
 <p>Hardware, software, IT services, cloud, and core internet functions such as DNS and identity.</p>
-<p><b>Why cyber matters here:</b> IT vendors are the supply chain for every other sector, so one compromise or faulty update can spread worldwide.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Software supply-chain compromise</li><li>Zero-days in edge devices</li><li>Nation-state access to vendor networks</li><li>Concentration risk from widely used products</li></ul></div><div><h4>Rules and standards</h4><ul><li>Federal secure-software attestation (OMB M-22-18)</li><li>CISA Secure by Design pledge (voluntary)</li><li>CIRCIA incident-reporting rule (pending)</li></ul></div></div>
+<p><b>Why cyber matters here.</b> IT vendors are the supply chain for every other sector, so one compromise or faulty update can spread worldwide.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Software supply-chain compromise</li><li>Zero-days in edge devices</li><li>Nation-state access to vendor networks</li><li>Concentration risk from widely used products</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>Federal secure-software attestation (OMB M-22-18)</li><li>CISA Secure by Design pledge (voluntary)</li><li>CIRCIA incident-reporting rule (pending)</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2020: The SolarWinds Orion supply-chain compromise reached thousands of customers, including federal agencies.</li><li>2024: Microsoft disclosed that a Russian state actor accessed senior leadership email (Item 1.05 filing in this dataset).</li><li>2024: A faulty CrowdStrike update crashed about 8.5 million Windows machines. It was not an attack, but it showed concentration risk.</li></ul>
-<h4>Classroom hook</h4><p>Generate a software bill of materials (SBOM) for a student project and find one vulnerable dependency.</p>
-<p class=sub><b>Programs to reach:</b> Computer science, Information technology, Software development</p>
-<p class=data><b>In our data:</b> 8 Item 1.05 filings. Mean 3-day abnormal return for the 4 analyzed filers: <b>-3.8%</b>.<br><span class=sub>Microsoft Corp (2024-01), Hewlett Packard Enterprise Co (2024-01), Dropbox, Inc. (2024-05), Ilearningengines, Inc. (2024-11), Conduent Inc (2025-04), F5, Inc. (2025-10), Carecloud, Inc. (2026-03), 8X8 Inc /De/ (2026-06)</span></p></details><h2 id='healthcare-and-public-and-emergency-services'>Healthcare, and Public and Emergency Services</h2><details class=card id="emergency-services"><summary><span class=t>Emergency Services</span>
-<span class=tag>SRMA: CISA</span><span class=tag>0 filings</span></summary>
+<h4>Classroom hook</h4><p class="hook">Generate a software bill of materials (SBOM) for a student project and find one vulnerable dependency.</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Computer science, Information technology, Software development</p>
+<div class='note data'><div class=h>In our data</div><p>8 Item 1.05 filings. Average 3−day abnormal return across the 4 analyzed firms: <b>−3.8%</b>.<br><span class=muted style='font-size:.88rem'>Microsoft Corp (2024-01), Hewlett Packard Enterprise Co (2024-01), Dropbox, Inc. (2024-05), Ilearningengines, Inc. (2024-11), Conduent Inc (2025-04), F5, Inc. (2025-10), Carecloud, Inc. (2026-03), 8X8 Inc /De/ (2026-06)</span></p></div></div></details><div class="cat-head reveal" id="healthcare-and-public-and-emergency-services"><h2><span class="num">Category IV of VI · CyAD 2027</span>Healthcare, and Public and Emergency Services</h2>
+<p>Emergency Services, Government Services and Facilities, Healthcare and Public Health</p></div><details class="sector reveal" id="emergency-services"><summary>
+<span class="sname">Emergency Services<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · CISA</span>
+<span class="count"><b class="zero">0</b><span>filings</span></span>
+</summary><div class="body">
 <p>Law enforcement, fire, EMS, emergency management, and public works, including 911 call centers (PSAPs).</p>
-<p><b>Why cyber matters here:</b> Dispatch (CAD), radio, and 911 systems have to be up exactly when demand peaks. Most are run by local governments.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Ransomware on dispatch and records systems</li><li>Telephony denial-of-service against 911</li><li>Swatting</li><li>Radio interference</li></ul></div><div><h4>Rules and standards</h4><ul><li>FBI CJIS Security Policy (criminal justice data)</li><li>Next Generation 911 (NG911) standards</li></ul></div></div>
+<p><b>Why cyber matters here.</b> Dispatch (CAD), radio, and 911 systems have to be up exactly when demand peaks. Most are run by local governments.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Ransomware on dispatch and records systems</li><li>Telephony denial-of-service against 911</li><li>Swatting</li><li>Radio interference</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>FBI CJIS Security Policy (criminal justice data)</li><li>Next Generation 911 (NG911) standards</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2023: Royal ransomware hit the City of Dallas and disrupted police and fire computer-aided dispatch.</li></ul>
-<h4>Classroom hook</h4><p>Run a &#x27;dispatch is down&#x27; tabletop: how do fire, EMS, and police coordinate on paper and radio for 12 hours?</p>
-<p class=sub><b>Programs to reach:</b> Criminal justice, Fire science, Emergency management, EMS</p>
-<p class=data><b>In our data:</b> no Item 1.05 filings. Most owners in this sector are public agencies or private firms outside SEC reporting, so market data cannot see them.</p></details><details class=card id="government-services-and-facilities"><summary><span class=t>Government Services and Facilities</span>
-<span class=tag>SRMA: GSA and DHS (Federal Protective Service); election infrastructure and education facilities are subsectors</span><span class=tag>0 filings</span></summary>
+<h4>Classroom hook</h4><p class="hook">Run a &#x27;dispatch is down&#x27; tabletop: how do fire, EMS, and police coordinate on paper and radio for 12 hours?</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Criminal justice, Fire science, Emergency management, EMS</p>
+<div class='note rose data'><div class=h>In our data</div><p>No Item 1.05 filings. Most operators here are public agencies or private firms outside SEC reporting, so market data cannot see this sector.</p></div></div></details><details class="sector reveal" id="government-services-and-facilities"><summary>
+<span class="sname">Government Services and Facilities<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · GSA and DHS (Federal Protective Service); election infrastructure and education facilities are subsectors</span>
+<span class="count"><b class="zero">0</b><span>filings</span></span>
+</summary><div class="body">
 <p>Federal, state, local, tribal, and territorial government buildings and services, including election infrastructure and schools.</p>
-<p><b>Why cyber matters here:</b> Governments hold large stores of personal data and run essential services on tight budgets and older systems.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Ransomware against cities, counties, and school districts</li><li>Election interference</li><li>Theft of personnel and citizen data</li></ul></div><div><h4>Rules and standards</h4><ul><li>FISMA (federal agencies)</li><li>State cybersecurity and breach laws</li><li>CISA election-security services</li></ul></div></div>
+<p><b>Why cyber matters here.</b> Governments hold large stores of personal data and run essential services on tight budgets and older systems.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Ransomware against cities, counties, and school districts</li><li>Election interference</li><li>Theft of personnel and citizen data</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>FISMA (federal agencies)</li><li>State cybersecurity and breach laws</li><li>CISA election-security services</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2018: SamSam ransomware disabled many City of Atlanta services for weeks.</li><li>2015: The Office of Personnel Management breach exposed background-investigation records of about 21.5 million people.</li></ul>
-<h4>Classroom hook</h4><p>Budget exercise: a county must choose between paying a ransom and a multi-week rebuild. Who decides, and on what evidence?</p>
-<p class=sub><b>Programs to reach:</b> Public administration, Political science, Education leadership</p>
-<p class=data><b>In our data:</b> no Item 1.05 filings. Most owners in this sector are public agencies or private firms outside SEC reporting, so market data cannot see them.</p></details><details class=card id="healthcare-and-public-health"><summary><span class=t>Healthcare and Public Health</span>
-<span class=tag>SRMA: Department of Health and Human Services</span><span class=tag>14 filings</span></summary>
+<h4>Classroom hook</h4><p class="hook">Budget exercise: a county must choose between paying a ransom and a multi-week rebuild. Who decides, and on what evidence?</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Public administration, Political science, Education leadership</p>
+<div class='note rose data'><div class=h>In our data</div><p>No Item 1.05 filings. Most operators here are public agencies or private firms outside SEC reporting, so market data cannot see this sector.</p></div></div></details><details class="sector reveal" id="healthcare-and-public-health"><summary>
+<span class="sname">Healthcare and Public Health<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · Department of Health and Human Services</span>
+<span class="count"><b class="">14</b><span>filings</span></span>
+</summary><div class="body">
 <p>Hospitals, clinics, insurers, pharmacies, pharmaceutical and device makers, and public health agencies.</p>
-<p><b>Why cyber matters here:</b> Outages directly affect patient safety. A few shared clearinghouses and vendors are single points of failure for the whole system.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Ransomware forcing diversions and downtime</li><li>Third-party and clearinghouse compromise</li><li>Medical device vulnerabilities</li><li>Theft of protected health information</li></ul></div><div><h4>Rules and standards</h4><ul><li>HIPAA Security Rule (HHS proposed a major update in January 2025)</li><li>FDA premarket cybersecurity requirements for medical devices (FD&amp;C Act section 524B)</li></ul></div></div>
+<p><b>Why cyber matters here.</b> Outages directly affect patient safety. A few shared clearinghouses and vendors are single points of failure for the whole system.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Ransomware forcing diversions and downtime</li><li>Third-party and clearinghouse compromise</li><li>Medical device vulnerabilities</li><li>Theft of protected health information</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>HIPAA Security Rule (HHS proposed a major update in January 2025)</li><li>FDA premarket cybersecurity requirements for medical devices (FD&amp;C Act section 524B)</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2024: Ransomware at Change Healthcare (UnitedHealth Group) disrupted claims and pharmacy payments nationwide. UnitedHealth later put affected individuals at about 190 million (Item 1.05 filing in this dataset).</li><li>2024: Ransomware at Ascension diverted ambulances and forced paper charting across its hospitals.</li></ul>
-<h4>Classroom hook</h4><p>Run nursing and health-information downtime drills: deliver medications and keep records for 72 hours without the electronic health record.</p>
-<p class=sub><b>Programs to reach:</b> Nursing, Health information management, Medical assisting, Biomedical technology</p>
-<p class=data><b>In our data:</b> 14 Item 1.05 filings. Mean 3-day abnormal return for the 11 analyzed filers: <b>-1.6%</b>.<br><span class=sub>Unitedhealth Group Inc (2024-02), Cencora, Inc. (2024-02), Orasure Technologies Inc (2024-04), Ufp Technologies Inc (2026-02), West Pharmaceutical Services Inc (2026-05), Oncology Institute, Inc. (2026-05), Irhythm Holdings, Inc. (2026-06), Adapthealth Corp. (2026-07), Amgen Inc (2026-07), Nutex Health Inc. (2026-08), Park Dental Partners, Inc. (2026-09), Boston Scientific Corp (2026-09), Astrana Health, Inc. (2026-09), Park Dental Partners, Inc. (2026-10)</span></p></details><h2 id='finance-and-commercial'>Finance and Commercial</h2><details class=card id="commercial-facilities"><summary><span class=t>Commercial Facilities</span>
-<span class=tag>SRMA: CISA</span><span class=tag>8 filings</span></summary>
+<h4>Classroom hook</h4><p class="hook">Run nursing and health-information downtime drills: deliver medications and keep records for 72 hours without the electronic health record.</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Nursing, Health information management, Medical assisting, Biomedical technology</p>
+<div class='note data'><div class=h>In our data</div><p>14 Item 1.05 filings. Average 3−day abnormal return across the 11 analyzed firms: <b>−1.6%</b>.<br><span class=muted style='font-size:.88rem'>Unitedhealth Group Inc (2024-02), Cencora, Inc. (2024-02), Orasure Technologies Inc (2024-04), Ufp Technologies Inc (2026-02), West Pharmaceutical Services Inc (2026-05), Oncology Institute, Inc. (2026-05), Irhythm Holdings, Inc. (2026-06), Adapthealth Corp. (2026-07), Amgen Inc (2026-07), Nutex Health Inc. (2026-08), Park Dental Partners, Inc. (2026-09), Boston Scientific Corp (2026-09), Astrana Health, Inc. (2026-09), Park Dental Partners, Inc. (2026-10)</span></p></div></div></details><div class="cat-head reveal" id="finance-and-commercial"><h2><span class="num">Category V of VI · CyAD 2027</span>Finance and Commercial</h2>
+<p>Commercial Facilities, Financial Services</p></div><details class="sector reveal" id="commercial-facilities"><summary>
+<span class="sname">Commercial Facilities<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · CISA</span>
+<span class="count"><b class="">8</b><span>filings</span></span>
+</summary><div class="body">
 <p>Places that draw large crowds: retail, lodging, gaming, sports and entertainment venues, real estate, media, and public assembly sites.</p>
-<p><b>Why cyber matters here:</b> Payment systems, guest and loyalty data, ticketing, and building automation all depend on IT. Front-line staff and help desks are a main point of attack.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Help-desk social engineering and identity takeover</li><li>Ransomware</li><li>Payment card and customer data theft</li></ul></div><div><h4>Rules and standards</h4><ul><li>PCI DSS v4.0</li><li>State privacy and breach-notification laws</li><li>SEC Item 1.05 for public companies</li></ul></div></div>
+<p><b>Why cyber matters here.</b> Payment systems, guest and loyalty data, ticketing, and building automation all depend on IT. Front-line staff and help desks are a main point of attack.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Help-desk social engineering and identity takeover</li><li>Ransomware</li><li>Payment card and customer data theft</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>PCI DSS v4.0</li><li>State privacy and breach-notification laws</li><li>SEC Item 1.05 for public companies</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2023: MGM Resorts and Caesars Entertainment were breached through help-desk social engineering. MGM estimated a roughly $100M hit to quarterly results.</li><li>2013: Target&#x27;s card breach began with stolen credentials from an HVAC vendor.</li></ul>
-<h4>Classroom hook</h4><p>A front-desk role-play: a caller says they are an executive locked out of their account. What does the agent verify?</p>
-<p class=sub><b>Programs to reach:</b> Hospitality management, Retail and business, Facilities management</p>
-<p class=data><b>In our data:</b> 8 Item 1.05 filings. Mean 3-day abnormal return for the 5 analyzed filers: <b>-5.0%</b>.<br><span class=sub>V F Corp (2023-12), Marinemax Inc (2024-03), Brandywine Realty Trust (2024-05), Sonic Automotive Inc (2024-07), Bassett Furniture Industries Inc (2024-07), Lee Enterprises, Inc (2025-02), Jewett Cameron Trading Co Ltd (2025-10), Coupang, Inc. (2025-12)</span></p></details><details class=card id="financial-services"><summary><span class=t>Financial Services</span>
-<span class=tag>SRMA: Department of the Treasury</span><span class=tag>12 filings</span></summary>
+<h4>Classroom hook</h4><p class="hook">A front-desk role-play: a caller says they are an executive locked out of their account. What does the agent verify?</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Hospitality management, Retail and business, Facilities management</p>
+<div class='note data'><div class=h>In our data</div><p>8 Item 1.05 filings. Average 3−day abnormal return across the 5 analyzed firms: <b>−5.0%</b>.<br><span class=muted style='font-size:.88rem'>V F Corp (2023-12), Marinemax Inc (2024-03), Brandywine Realty Trust (2024-05), Sonic Automotive Inc (2024-07), Bassett Furniture Industries Inc (2024-07), Lee Enterprises, Inc (2025-02), Jewett Cameron Trading Co Ltd (2025-10), Coupang, Inc. (2025-12)</span></p></div></div></details><details class="sector reveal" id="financial-services"><summary>
+<span class="sname">Financial Services<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · Department of the Treasury</span>
+<span class="count"><b class="">12</b><span>filings</span></span>
+</summary><div class="body">
 <p>Banks, credit unions, insurers, broker-dealers, payment networks, and market infrastructure.</p>
-<p><b>Why cyber matters here:</b> Money and market access make the sector a constant target. Heavy reliance on shared vendors concentrates risk.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Ransomware and extortion</li><li>Business email compromise and wire fraud</li><li>Third-party and vendor compromise</li><li>Insider bribery</li><li>Crypto theft</li></ul></div><div><h4>Rules and standards</h4><ul><li>GLBA Safeguards Rule</li><li>NYDFS 23 NYCRR Part 500</li><li>SEC Form 8-K Item 1.05 and Regulation S-K Item 106</li><li>SEC Regulation S-P amendments (2024)</li></ul></div></div>
+<p><b>Why cyber matters here.</b> Money and market access make the sector a constant target. Heavy reliance on shared vendors concentrates risk.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Ransomware and extortion</li><li>Business email compromise and wire fraud</li><li>Third-party and vendor compromise</li><li>Insider bribery</li><li>Crypto theft</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>GLBA Safeguards Rule</li><li>NYDFS 23 NYCRR Part 500</li><li>SEC Form 8-K Item 1.05 and Regulation S-K Item 106</li><li>SEC Regulation S-P amendments (2024)</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2023: Ransomware at ICBC Financial Services, the U.S. arm of China&#x27;s largest bank, disrupted settlement of U.S. Treasury trades.</li><li>2025: Coinbase disclosed that overseas support contractors were bribed to leak customer data, with estimated costs of $180M to $400M (Item 1.05 filing in this dataset).</li></ul>
-<h4>Classroom hook</h4><p>This project&#x27;s event study: turn an 8-K cyber disclosure into an abnormal-return and GARCH volatility estimate.</p>
-<p class=sub><b>Programs to reach:</b> Finance, Accounting, Business, Economics</p>
-<p class=data><b>In our data:</b> 12 Item 1.05 filings. Mean 3-day abnormal return for the 10 analyzed filers: <b>-1.0%</b>.<br><span class=sub>First American Financial Corp (2023-12), Southstate Corp (2024-02), Prudential Financial Inc (2024-02), Federal Home Loan Bank Of New York (2024-03), B. Riley Financial, Inc. (2024-04), Coinbase Global, Inc. (2025-05), Bayfirst Financial Corp. (2025-10), Bitcoin Depot Inc. (2026-04), Cb Financial Services, Inc. (2026-05), River Financial Corp (2026-06), Navient Corp (2026-07), International Bancshares Corp (2026-12)</span></p></details><h2 id='food-and-agriculture'>Food and Agriculture</h2><details class=card id="chemical"><summary><span class=t>Chemical</span>
-<span class=tag>SRMA: CISA</span><span class=tag>0 filings</span></summary>
+<h4>Classroom hook</h4><p class="hook">This project&#x27;s event study: turn an 8-K cyber disclosure into an abnormal-return and GARCH volatility estimate.</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Finance, Accounting, Business, Economics</p>
+<div class='note data'><div class=h>In our data</div><p>12 Item 1.05 filings. Average 3−day abnormal return across the 10 analyzed firms: <b>−1.0%</b>.<br><span class=muted style='font-size:.88rem'>First American Financial Corp (2023-12), Southstate Corp (2024-02), Prudential Financial Inc (2024-02), Federal Home Loan Bank Of New York (2024-03), B. Riley Financial, Inc. (2024-04), Coinbase Global, Inc. (2025-05), Bayfirst Financial Corp. (2025-10), Bitcoin Depot Inc. (2026-04), Cb Financial Services, Inc. (2026-05), River Financial Corp (2026-06), Navient Corp (2026-07), International Bancshares Corp (2026-12)</span></p></div></div></details><div class="cat-head reveal" id="food-and-agriculture"><h2><span class="num">Category VI of VI · CyAD 2027</span>Food and Agriculture</h2>
+<p>Chemical, Food and Agriculture</p></div><details class="sector reveal" id="chemical"><summary>
+<span class="sname">Chemical<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · CISA</span>
+<span class="count"><b class="zero">0</b><span>filings</span></span>
+</summary><div class="body">
 <p>Facilities that make, store, use, or ship potentially dangerous chemicals: basic, specialty, agricultural, pharmaceutical, and consumer products.</p>
-<p><b>Why cyber matters here:</b> Process control systems (DCS) and safety instrumented systems keep reactions within safe limits. If an attacker manipulates them, the result can be a toxic release or an explosion, not just downtime.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Attacks on safety instrumented systems</li><li>Ransomware spreading from IT into plant operations</li><li>Theft or diversion of chemicals of interest</li></ul></div><div><h4>Rules and standards</h4><ul><li>CFATS (DHS Chemical Facility Anti-Terrorism Standards); statutory authority lapsed July 2023</li><li>EPA Risk Management Program</li><li>ISA/IEC 62443 for industrial control systems</li></ul></div></div>
+<p><b>Why cyber matters here.</b> Process control systems (DCS) and safety instrumented systems keep reactions within safe limits. If an attacker manipulates them, the result can be a toxic release or an explosion, not just downtime.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Attacks on safety instrumented systems</li><li>Ransomware spreading from IT into plant operations</li><li>Theft or diversion of chemicals of interest</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>CFATS (DHS Chemical Facility Anti-Terrorism Standards); statutory authority lapsed July 2023</li><li>EPA Risk Management Program</li><li>ISA/IEC 62443 for industrial control systems</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2017: TRITON/TRISIS malware targeted Triconex safety controllers at a Saudi petrochemical plant, the first known malware built to disable industrial safety systems.</li></ul>
-<h4>Classroom hook</h4><p>Add a cyber question to a process hazard analysis: &#x27;What if the safety system is told everything is normal?&#x27;</p>
-<p class=sub><b>Programs to reach:</b> Chemical engineering, Process technology, Environmental health and safety</p>
-<p class=data><b>In our data:</b> no Item 1.05 filings. Most owners in this sector are public agencies or private firms outside SEC reporting, so market data cannot see them.</p></details><details class=card id="food-and-agriculture"><summary><span class=t>Food and Agriculture</span>
-<span class=tag>SRMA: USDA and HHS (FDA)</span><span class=tag>4 filings</span></summary>
+<h4>Classroom hook</h4><p class="hook">Add a cyber question to a process hazard analysis: &#x27;What if the safety system is told everything is normal?&#x27;</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Chemical engineering, Process technology, Environmental health and safety</p>
+<div class='note rose data'><div class=h>In our data</div><p>No Item 1.05 filings. Most operators here are public agencies or private firms outside SEC reporting, so market data cannot see this sector.</p></div></div></details><details class="sector reveal" id="food-and-agriculture"><summary>
+<span class="sname">Food and Agriculture<span class="plus" aria-hidden="true">+</span></span>
+<span class="smeta">Lead agency · USDA and HHS (FDA)</span>
+<span class="count"><b class="">4</b><span>filings</span></span>
+</summary><div class="body">
 <p>Farms, food processing, distribution, and restaurants. Most of the sector is privately owned and operates on thin margins.</p>
-<p><b>Why cyber matters here:</b> Processing plants and distribution centers run tightly scheduled operations, so even short outages spoil product and empty shelves. Precision agriculture adds connected equipment.</p>
-<div class=cols><div><h4>Main threats</h4><ul><li>Ransomware at processors and distributors</li><li>Vulnerabilities in connected farm equipment</li><li>Supply-chain disruption</li></ul></div><div><h4>Rules and standards</h4><ul><li>Few cyber-specific mandates; FSMA covers food safety, not cyber</li><li>SEC Item 1.05 for public companies</li></ul></div></div>
+<p><b>Why cyber matters here.</b> Processing plants and distribution centers run tightly scheduled operations, so even short outages spoil product and empty shelves. Precision agriculture adds connected equipment.</p>
+<div class="cols"><div><h4>Main threats</h4><ul><li>Ransomware at processors and distributors</li><li>Vulnerabilities in connected farm equipment</li><li>Supply-chain disruption</li></ul></div><div><h4>Rules &amp; standards</h4><ul><li>Few cyber-specific mandates; FSMA covers food safety, not cyber</li><li>SEC Item 1.05 for public companies</li></ul></div></div>
 <h4>Incidents to know</h4><ul><li>2021: REvil ransomware shut down JBS meat plants, and JBS paid $11M.</li><li>2025: United Natural Foods, a major grocery distributor, disrupted deliveries after a cyber incident (Item 1.05 filing in this dataset).</li></ul>
-<h4>Classroom hook</h4><p>Run a farm co-op ransomware tabletop during harvest: pay, rebuild, or go manual?</p>
-<p class=sub><b>Programs to reach:</b> Agriculture, Food science, Supply chain management</p>
-<p class=data><b>In our data:</b> 4 Item 1.05 filings. Mean 3-day abnormal return for the 4 analyzed filers: <b>-1.5%</b>.<br><span class=sub>Crimson Wine Group, Ltd (2024-07), Krispy Kreme, Inc. (2024-12), United Natural Foods Inc (2025-06), Agco Corp /De (2026-12)</span></p></details>
+<h4>Classroom hook</h4><p class="hook">Run a farm co-op ransomware tabletop during harvest: pay, rebuild, or go manual?</p>
+<p class="muted" style="font-size:.9rem;margin-top:.8rem"><b style="color:var(--paper-2)">Programs to reach:</b> Agriculture, Food science, Supply chain management</p>
+<div class='note data'><div class=h>In our data</div><p>4 Item 1.05 filings. Average 3−day abnormal return across the 4 analyzed firms: <b>−1.5%</b>.<br><span class=muted style='font-size:.88rem'>Crimson Wine Group, Ltd (2024-07), Krispy Kreme, Inc. (2024-12), United Natural Foods Inc (2025-06), Agco Corp /De (2026-12)</span></p></div></div></details>
 
-<h2>Sources</h2>
-<ul>
-<li><a href="https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors" target="_blank" rel="noopener">CISA: Critical Infrastructure Sectors</a></li>
-<li><a href="https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/national-security-memorandum-critical-infrastructure-security-and-resilience" target="_blank" rel="noopener">CISA: National Security Memorandum on Critical Infrastructure Security and Resilience (NSM-22)</a></li>
-<li><a href="https://www.ncyte.net/resources/events/cyad-summit-cybersecurity-across-disciplines/cyad-call-for-proposals" target="_blank" rel="noopener">NCyTE: CyAD 2027 Call for Proposals (sector categories)</a></li>
-<li>Filing data: SEC EDGAR Form 8-K Item 1.05; see <a href="data/events.csv">events.csv</a>.</li>
-</ul>
-<p class=sub>Incident summaries are drawn from public reporting and company filings. This is a teaching primer, not a threat assessment.</p>
+ <h2 class="reveal"><span class="num">Sources</span>Where this <em>comes from</em></h2>
+ <ul class="method reveal">
+  <li><b>Sectors</b><span><a href="https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors" target="_blank" rel="noopener">CISA: Critical Infrastructure Sectors ↗</a></span></li>
+  <li><b>Agencies</b><span><a href="https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/national-security-memorandum-critical-infrastructure-security-and-resilience" target="_blank" rel="noopener">CISA: NSM-22 on critical infrastructure security and resilience ↗</a></span></li>
+  <li><b>Categories</b><span><a href="https://www.ncyte.net/resources/events/cyad-summit-cybersecurity-across-disciplines/cyad-call-for-proposals" target="_blank" rel="noopener">NCyTE: CyAD 2027 Call for Proposals ↗</a></span></li>
+  <li><b>Filings</b><span>SEC EDGAR, Form 8-K Item 1.05 · <a href="data/events.csv">events.csv</a></span></li>
+ </ul>
+ <div class="note violet reveal"><div class="h">A note on the summaries</div><p>Incident and rule summaries are drawn from
+ public reporting and company filings and written for teaching. They are not a threat assessment; check figures against
+ primary sources before citing them.</p></div>
+
+ <a class="next reveal" href="index.html"><div class="eyebrow">Back · The study</div>
+ <div class="t">Breaches move the <em>price</em>, not the risk →</div></a>
 </main>
-<script>const op=h=>{const d=h&&document.querySelector(h);if(d&&d.tagName==='DETAILS')d.open=true};op(location.hash);
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>op(a.getAttribute('href'))));</script>
+<footer class="footer"><div class="wrap">
+<div class="big">Disclosed, priced, <em>forgotten?</em></div>
+<div>Research preview for the NCyTE Center's CyAD 2027 Summit · June 22–24, 2027 · northern California<br>
+Updated 2026-12-30. Not investment advice.</div>
+<nav aria-label="Footer"><a href="index.html">The study</a><a href="sectors.html">16-sector primer</a>
+<a href="https://www.ncyte.net/resources/events/cyad-summit-cybersecurity-across-disciplines/cyad-call-for-proposals" target="_blank" rel="noopener">Call for Proposals ↗</a>
+<a href="https://cfp.sched.com/speaker/jG4hhTWemC/event" target="_blank" rel="noopener">Submission portal ↗</a>
+<a href="https://github.com/clarkngo/pricing-the-breach" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</div></footer>
+<script src="assets/site.js" defer></script>
 </body></html>
